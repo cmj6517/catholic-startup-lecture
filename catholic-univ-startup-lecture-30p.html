@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이디어 발굴 &amp; 비즈니스모델링 — 가톨릭대학교 창업특강 | KAIST 창업원 최명재 교수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* =============================================================
+   TOKENS & BASE
+   ============================================================= */
+:root{
+  --blue:#0057B8; --blue-d:#003E8A; --blue-l:#2E86DE; --sky:#E7F0FB; --sky2:#D7E7FA;
+  --navy:#061A33; --navy2:#0A2647; --ink:#0C1B2A; --body:#2B3B4E; --muted:#64748B;
+  --line:#DCE5F0; --card:#FFFFFF;
+  --teal:#0E9F8E; --amber:#E8A317; --rose:#C0392B; --violet:#6B5BD2;
+  --font:'Pretendard Variable','Pretendard','Noto Sans KR','Inter',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#08111f;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:anywhere}
+button{font-family:inherit}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.notes{display:none}
+
+/* =============================================================
+   STAGE / SLIDES
+   ============================================================= */
+#viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(1200px 700px at 50% 40%,#16233a 0%,#0a1220 70%)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#fff}
+.slide{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden;display:none;flex-direction:column;padding:44px 64px 54px;background:linear-gradient(180deg,#FFFFFF 0%,#F4F8FD 100%);color:var(--ink)}
+.slide.active{display:flex}
+.slide.dark{background:radial-gradient(900px 520px at 85% 8%,#12407A 0%,transparent 60%),radial-gradient(700px 500px at 8% 100%,#0E3A6B 0%,transparent 55%),linear-gradient(135deg,#05162C 0%,#0A2444 100%);color:#fff}
+.folio{position:absolute;left:64px;right:64px;bottom:16px;display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.05em;color:#93A3B8;font-weight:500;z-index:5;pointer-events:none}
+.dark .folio{color:rgba(255,255,255,.38)}
+.cover .folio,.part .folio,.end .folio{left:72px;right:72px}
+
+/* =============================================================
+   SHARED TYPOGRAPHY
+   ============================================================= */
+.shead{margin-bottom:20px;flex:none;position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:800;letter-spacing:.13em;color:var(--blue);text-transform:uppercase}
+.kicker::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--blue)}
+.dark .kicker{color:#7FC0FF}.dark .kicker::before{background:#7FC0FF}
+.title{font-size:42px;line-height:1.22;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-top:8px}
+.dark .title{color:#fff}
+.lead{font-size:19px;line-height:1.55;color:var(--muted);margin-top:8px;max-width:1100px}
+.hl{color:var(--blue)}
+.dark .hl{color:#7FC0FF}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 22px rgba(15,45,92,.06);padding:18px 20px;position:relative}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:15px;flex:none}
+.flex1{flex:1;min-height:0}
+.row{display:flex}
+
+/* banner */
+.banner{flex:none;margin-top:auto;display:flex;align-items:center;gap:12px;border-radius:14px;padding:13px 20px;font-size:17px;font-weight:600;line-height:1.4}
+.banner .ic{width:22px;height:22px}
+.banner.blue{background:linear-gradient(90deg,#0057B8,#2E86DE);color:#fff;box-shadow:0 10px 24px rgba(0,87,184,.22)}
+.banner.tint{background:#E7F0FB;color:#0A3A73;border:1px solid #CDE0F7}
+.banner.navy{background:#0A2647;color:#fff}
+.banner b{font-weight:800}
+.bchip{margin-left:auto;font-size:13px;font-weight:700;background:rgba(255,255,255,.18);padding:6px 13px;border-radius:999px;white-space:nowrap}
+.banner.tint .bchip{background:#fff;color:#0057B8;border:1px solid #CDE0F7}
+
+/* =============================================================
+   01 COVER
+   ============================================================= */
+.cover{padding:0}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(120deg,#000 15%,transparent 78%);mask-image:linear-gradient(120deg,#000 15%,transparent 78%)}
+.cover-main{position:relative;z-index:2;display:flex;align-items:center;height:100%;padding:0 72px;gap:24px}
+.cv-left{flex:1;min-width:0}
+.cv-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:700;letter-spacing:.13em;color:#8FC6FF;padding:8px 16px;border:1px solid rgba(127,192,255,.35);border-radius:999px;background:rgba(46,134,222,.12)}
+.cv-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#7FC0FF;box-shadow:0 0 12px #7FC0FF}
+.cv-title{font-size:64px;line-height:1.14;font-weight:900;letter-spacing:-.035em;margin-top:24px;color:#fff}
+.cv-title span{background:linear-gradient(90deg,#7FC0FF,#B4E4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cv-sub{margin-top:16px;font-size:20px;color:#B9CDE4;letter-spacing:-.01em}
+.cv-meta{margin-top:30px;display:flex;flex-direction:column;gap:8px;font-size:17px;color:#DCE9F8}
+.cv-metarow{display:flex;gap:14px;align-items:center}
+.cv-metarow .mk{width:42px;font-size:12.5px;font-weight:800;letter-spacing:.1em;color:#7FA6D0;flex:none}
+.cv-metarow b{font-weight:600}
+.cv-foot{position:absolute;left:72px;bottom:42px;font-size:11.5px;letter-spacing:.2em;color:rgba(255,255,255,.35);z-index:2}
+.cv-visual{position:relative;width:440px;height:440px;flex:none}
+.cv-ring{position:absolute;border-radius:50%;border:1px solid rgba(127,192,255,.25)}
+.cv-ring.r1{inset:34px}
+.cv-ring.r2{inset:98px;border-style:dashed;border-color:rgba(127,192,255,.38)}
+.cv-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2E86DE,#0A3A6E);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;font-weight:900;letter-spacing:.05em;box-shadow:0 0 60px rgba(46,134,222,.55);text-align:center;line-height:1.3;color:#fff}
+.cv-core span{font-size:14px;color:#9BD4FF}
+.cv-tag{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:600;color:#E8F2FE;white-space:nowrap}
+.cv-tag b{font-size:12px;color:#7FC0FF;font-weight:800;letter-spacing:.06em}
+.cv-tag.t1{left:-8px;top:28px}
+.cv-tag.t2{right:-14px;top:118px}
+.cv-tag.t3{right:-24px;bottom:100px}
+.cv-tag.t4{left:4px;bottom:30px}
+
+/* =============================================================
+   02 ICEBREAKING
+   ============================================================= */
+.morning-row{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:center;min-height:0;margin:4px 0 18px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;box-shadow:0 8px 22px rgba(15,45,92,.06);display:flex;flex-direction:column;gap:10px;height:212px}
+.mtime{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--blue);background:var(--sky);padding:4px 10px;border-radius:999px;align-self:flex-start}
+.mico{width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.mcard b{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+.mcard>span:last-child{font-size:14px;color:var(--muted);line-height:1.45}
+
+/* =============================================================
+   03 AGENDA
+   ============================================================= */
+.agenda{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;min-height:0;padding-top:4px;margin-bottom:16px}
+.ag{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px 16px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(15,45,92,.06)}
+.ag::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--blue)}
+.ag .agnum{font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+.ag h3{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.28}
+.ag .agtime{font-size:13px;color:var(--muted);font-weight:600}
+.ag ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:7px}
+.ag li{font-size:15px;color:var(--body);padding-left:18px;position:relative;line-height:1.4}
+.ag li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:#9DC4F0}
+.ag:nth-child(2)::before{background:#2E86DE}.ag:nth-child(3)::before{background:#0E9F8E}.ag:nth-child(4)::before{background:#E8A317}
+.ag:nth-child(3) .agnum{color:#0E9F8E}.ag:nth-child(4) .agnum{color:#B07800}
+.ag .agpages{margin-top:auto;font-size:12px;color:#8AA0B8;letter-spacing:.03em}
+
+/* =============================================================
+   PART COVERS
+   ============================================================= */
+.part{padding:0 76px;justify-content:center}
+.part .part-body{position:relative;z-index:2;max-width:940px}
+.part-title{font-size:56px;line-height:1.2;font-weight:900;letter-spacing:-.035em;color:#fff;margin-top:16px}
+.part-title span{color:#7FC0FF}
+.part-sub{margin-top:16px;font-size:21px;color:#B9CDE4;line-height:1.5;max-width:780px}
+.part-chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+.part-chips span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(127,192,255,.12);border:1px solid rgba(127,192,255,.3);color:#CFE6FF}
+.partnum{position:absolute;right:36px;bottom:-70px;font-size:400px;font-weight:900;line-height:1;color:rgba(127,192,255,.07);letter-spacing:-.06em}
+
+/* =============================================================
+   05 COMPARE
+   ============================================================= */
+.cmp-row{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px;min-height:0;margin-bottom:16px}
+.cmp{padding:20px 22px;gap:8px;display:flex;flex-direction:column}
+.cmp.bad{background:#FFF8F6;border-color:#F6D5CE}
+.cmp.good{background:#F3F9FF;border-color:#BFD9FA}
+.cmp-tag{font-size:12px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.cmp.bad .cmp-tag{background:#FBE3DD;color:#B03A2E}
+.cmp.good .cmp-tag{background:#DCEBFC;color:#0057B8}
+.cmp h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.cmp.bad h3{color:#8E2F23}.cmp.good h3{color:#0A3A73}
+.steps-v{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.arrow-d{text-align:center;color:#9DB4CC;font-size:13px;line-height:1}
+.smin{display:flex;gap:10px;align-items:center;font-size:15.5px;color:var(--body);background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.05);border-radius:10px;padding:6px 12px;line-height:1.3}
+.smin b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:#0A2647;color:#fff;flex:none}
+.cmp.bad .smin:last-child{color:#B03A2E;font-weight:800}
+.cmp.bad .smin:last-child b{background:#C0392B}
+.cmp ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:auto}
+.cmp li{font-size:15px;color:var(--body);padding-left:16px;position:relative;line-height:1.4}
+.cmp li::before{content:"–";position:absolute;left:0;color:#8AA0B8}
+
+/* =============================================================
+   06 LENSES
+   ============================================================= */
+.lens-row{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;min-height:0;margin-bottom:16px}
+.lens{padding:22px;display:flex;flex-direction:column}
+.lens-top{display:flex;justify-content:space-between;align-items:center}
+.lens .ic.big{width:30px;height:30px;color:var(--blue);stroke-width:1.6}
+.lens h3{font-size:24px;font-weight:800;margin-top:14px;display:flex;align-items:baseline;gap:8px}
+.lens h3 small{font-size:11px;font-weight:700;letter-spacing:.08em;color:#8AA0B8;text-transform:uppercase}
+.lq{margin-top:8px;font-size:17px;font-weight:600;color:var(--blue);line-height:1.45}
+.lens ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:12px}
+.lens li{font-size:16px;color:var(--body);padding-left:20px;position:relative;line-height:1.4}
+.lens li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:2px;background:#BFD9FA}
+
+/* =============================================================
+   07 JTBD
+   ============================================================= */
+.jtd-row{flex:1;display:grid;grid-template-columns:1.18fr .82fr;gap:18px;min-height:0;margin-bottom:16px}
+.jtd-left{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.jtd-left h3{font-size:20px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.jobmap{flex:1;display:grid;grid-template-columns:1.08fr 52px 1fr;gap:6px;align-items:center;min-height:0}
+.jbox.job{background:linear-gradient(160deg,#0A2647,#12407A);color:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.jlabel{font-size:11px;font-weight:800;letter-spacing:.16em;color:#7FC0FF}
+.jbox.job b{font-size:20px;line-height:1.35}
+.jbox.job small{font-size:14px;color:#B9CDE4;line-height:1.45}
+.jarrow{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--blue)}
+.jarrow span{font-size:11px;font-weight:800;letter-spacing:.06em}
+.jarrow .ic{width:26px;height:26px}
+.jhires{display:flex;flex-direction:column;gap:6px}
+.jhires .hlab{font-size:11px;font-weight:800;letter-spacing:.1em;color:#8AA0B8;margin-bottom:1px}
+.hire{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;padding:7px 12px;border-radius:10px;background:#F1F6FC;border:1px solid #DFE9F5;color:#31465E}
+.hire small{font-size:11px;color:#8AA0B8;font-weight:600}
+.hire.on{background:#E1EEFC;border-color:#7FB5F2;color:#004E9F}
+.hire.on small{color:#0057B8;font-weight:800}
+.jex{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;flex:1;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 22px rgba(15,45,92,.06);min-height:0}
+.jex .etag{font-size:12px;font-weight:800;letter-spacing:.08em;color:#0E9F8E}
+.jex h4{font-size:19px;font-weight:800}
+.jex p{font-size:14.5px;line-height:1.6;color:var(--body)}
+.jex .jkey{margin-top:auto;font-size:14px;font-weight:700;color:#0A3A73;background:#E7F0FB;border-radius:10px;padding:9px 12px;line-height:1.45}
+
+/* =============================================================
+   08 VITAMIN VS PAINKILLER
+   ============================================================= */
+.vp-row{flex:1;display:grid;grid-template-columns:1fr 50px 1fr;gap:10px;align-items:stretch;min-height:0;margin-bottom:14px}
+.vs-mid{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#9DB4CC}
+.vp{padding:20px 22px;display:flex;flex-direction:column;gap:9px}
+.vitamin{background:#FAFCFA;border-color:#D9E8DA}
+.pain{background:#FFF9F7;border-color:#F5D6CD}
+.vp-tag{font-size:12px;font-weight:800;letter-spacing:.12em;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.vitamin .vp-tag{background:#E3F1E4;color:#2E7D32}
+.pain .vp-tag{background:#FBE3DD;color:#B03A2E}
+.vp h3{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.vp-desc{font-size:15.5px;color:var(--body);line-height:1.5}
+.vp ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.vp li{font-size:15.5px;color:var(--body);padding-left:18px;position:relative;line-height:1.4}
+.vp li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
+.vp-mood{margin-top:auto;font-size:16px;font-weight:800;padding:10px 14px;border-radius:12px}
+.vitamin .vp-mood{background:#EAF4EB;color:#2E7D32}
+.pain .vp-mood{background:#FBE9E3;color:#A93226}
+.q-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:none}
+.qitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px;font-weight:600;color:var(--body);display:flex;gap:8px;align-items:center;line-height:1.35}
+.qitem b{color:var(--blue);font-size:12.5px;letter-spacing:.04em;flex:none}
+
+/* =============================================================
+   09 INTERVIEW
+   ============================================================= */
+.iv-row{flex:1;display:grid;grid-template-columns:1.05fr .95fr;gap:16px;min-height:0;margin-bottom:14px}
+.iv-card{padding:17px 20px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.iv-card h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.iv-card .sub{font-size:12.5px;color:var(--muted);margin-top:-5px}
+.qa{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-between}
+.qa .pair{background:#F6F9FD;border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;gap:4px}
+.qa .badq{font-size:14px;color:#A93226;font-weight:600;display:flex;gap:8px;line-height:1.4}
+.qa .goodq{font-size:14px;color:#0A5A3C;font-weight:600;display:flex;gap:8px;line-height:1.45}
+.qa .badq::before{content:"✕";font-weight:800;color:#C0392B;flex:none}
+.qa .goodq::before{content:"✓";font-weight:800;color:#0E9F8E;flex:none}
+.rules{list-style:none;display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-between}
+.rules li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--body)}
+.rules li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+
+/* =============================================================
+   10 PROBLEM STATEMENT
+   ============================================================= */
+.f-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2px 0 14px;flex:none}
+.fbox{background:#fff;border:1.5px solid #BFD9FA;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.fbox b{font-size:20px;font-weight:800;color:#0057B8}
+.fbox span{font-size:13px;color:var(--muted)}
+.fbox:nth-child(2){border-color:#9DC4F0}.fbox:nth-child(3){border-color:#7FB5F2}.fbox:nth-child(4){border-color:#2E86DE;background:#F0F7FF}
+.sent-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;font-size:23px;line-height:1.8;font-weight:700;letter-spacing:-.02em;box-shadow:0 8px 22px rgba(15,45,92,.06);margin-bottom:14px;flex:none}
+.sent-card .seg{padding:2px 6px;border-radius:6px;margin:0 1px;white-space:nowrap}
+.seg.who{background:#E7F0FB;color:#0057B8}.seg.when{background:#E8F6F3;color:#0A6B5E}.seg.why{background:#FFF4DC;color:#8A5A00}.seg.how{background:#FDEBE7;color:#A93226}
+.sent-card .rest{color:var(--body)}
+.chk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:none;margin-bottom:14px}
+.chk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-size:14.5px;color:var(--body);line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.chk b{font-size:15px;flex:none}
+.chk.ok b{color:#0E9F8E}.chk.no b{color:#C0392B}
+.chk strong{display:block;font-size:15px;color:var(--ink)}
+
+/* =============================================================
+   11 SCAMPER
+   ============================================================= */
+.scam-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:11px;min-height:0;margin-bottom:14px}
+.sc{border-radius:14px;background:#fff;border:1px solid var(--line);padding:12px 15px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 16px rgba(15,45,92,.05);position:relative;overflow:hidden}
+.sc .letter{position:absolute;right:10px;top:0;font-size:56px;font-weight:900;color:#EAF2FC;line-height:1.1}
+.sc .sc-head{display:flex;align-items:center;gap:7px;position:relative;z-index:1}
+.sc .lbadge{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sc h3{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.sc h3 small{font-size:10.5px;color:#8AA0B8;font-weight:700;letter-spacing:.04em;margin-left:3px}
+.sc .q{font-size:13.5px;color:var(--blue);font-weight:600;line-height:1.4;position:relative;z-index:1}
+.sc .ex{font-size:13px;color:var(--body);line-height:1.45;margin-top:auto;background:#F4F8FD;border-radius:8px;padding:5px 9px;position:relative;z-index:1}
+.sc .ex b{color:#0A3A73}
+.sc.tipcell{background:linear-gradient(160deg,#0A2647,#12407A);border:none;color:#fff;justify-content:center;gap:6px}
+.sc.tipcell h3{color:#7FC0FF;font-size:14px;letter-spacing:.06em}
+.sc.tipcell p{font-size:13.5px;line-height:1.5;color:#DCE9F8}
+
+/* =============================================================
+   12 DIVERGE / CONVERGE
+   ============================================================= */
+.diverge{flex:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;min-height:0;margin-bottom:14px}
+.c8{padding:17px 20px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.c8 h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.c8 h3 span{color:var(--blue)}
+.c8-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:6px;flex:1;margin:2px 0;min-height:0}
+.c8-grid span{background:#F1F6FC;border:1px dashed #A9C8EC;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#7C93AC;font-weight:600}
+.c8 ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+.c8 li{font-size:13.5px;color:var(--body);padding-left:14px;position:relative;line-height:1.4}
+.c8 li::before{content:"·";position:absolute;left:2px;font-weight:900;color:var(--blue)}
+.mx-wrap{padding:16px 20px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.mx-wrap h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.mx-wrap .mx-sub{font-size:12.5px;color:var(--muted)}
+.matrix{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:0;margin-top:4px}
+.qd{border-radius:12px;padding:11px 14px;display:flex;flex-direction:column;gap:3px;border:1px solid}
+.qd b{font-size:16px;font-weight:800}
+.qd span{font-size:12.5px;color:var(--body);line-height:1.4}
+.qd .qex{font-size:12px;color:#5C7A9B;margin-top:auto}
+.qd.a{background:#EAF7F1;border-color:#A9DCC4}.qd.a b{color:#0A6B4A}
+.qd.b{background:#E3F2FD;border-color:#9DC4F0}.qd.b b{color:#0057B8}
+.qd.c{background:#FFF7E3;border-color:#F2D48F}.qd.c b{color:#8A5A00}
+.qd.d{background:#F5F6F8;border-color:#DDE1E8}.qd.d b{color:#5C6B7C}
+
+/* =============================================================
+   13 TARGET
+   ============================================================= */
+.tgt{flex:1;display:grid;grid-template-columns:1.03fr .97fr;gap:18px;min-height:0;margin-bottom:14px}
+.fun{padding:16px 20px;display:flex;flex-direction:column;gap:4px;min-height:0}
+.fun h3,.persona h3.p-title{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.funnel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.fbar{border-radius:11px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:#fff}
+.fbar b{font-size:14.5px;font-weight:800}
+.fbar small{font-size:12px;opacity:.85;font-weight:600;white-space:nowrap}
+.fbar.f1{width:100%;background:#BBD6F5;color:#0A3A73}
+.fbar.f2{width:84%;background:#8DBBF0;color:#0A3A73}
+.fbar.f3{width:68%;background:#3E8BDD}
+.fbar.f4{width:52%;background:#0057B8;box-shadow:0 8px 18px rgba(0,87,184,.28)}
+.fdown{color:#9DB4CC;font-size:12px;line-height:1.1}
+.fun .fnote{font-size:12px;color:var(--muted);text-align:right;margin-top:2px}
+.persona{padding:15px 18px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.p-head{display:flex;gap:12px;align-items:center}
+.avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#2E86DE,#0057B8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex:none}
+.p-head h3{font-size:18px;font-weight:800;line-height:1.25}
+.p-head small{font-size:12.5px;color:var(--muted)}
+.p-exlab{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#0E9F8E;margin-left:6px;vertical-align:middle}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pitem{background:#F4F8FD;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;color:var(--body)}
+.pitem b{display:block;font-size:10.5px;letter-spacing:.07em;color:var(--blue);font-weight:800;margin-bottom:1px}
+.ea{margin-top:auto;background:#E7F0FB;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.5;color:#0A3A73}
+.ea b{color:#0057B8}
+
+/* =============================================================
+   14 WORKSHEET 1
+   ============================================================= */
+.ws-row{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:18px;min-height:0;margin-bottom:14px}
+.ws{padding:16px 20px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.ws-head{display:flex;align-items:center;justify-content:space-between}
+.ws-head h3{font-size:19px;font-weight:800}
+.timer{display:inline-flex;align-items:center;gap:8px;background:#0A2647;color:#fff;border-radius:999px;padding:7px 16px;font-weight:800;font-size:15px}
+.timer .ic{width:18px;height:18px;color:#7FC0FF}
+.ws-item{display:flex;gap:12px;flex:1;min-height:0}
+.ws-num{width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:15px;margin-top:2px}
+.ws-box{flex:1;border:1.5px dashed #B7CDE6;border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;gap:4px;background:#FBFDFF;justify-content:center}
+.ws-box .wl{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#8AA0B8}
+.ws-box .wline{font-size:14px;color:#5C7A9B;border-bottom:1px dotted #C6D6E8;padding-bottom:4px;line-height:1.4}
+.criteria{padding:16px 20px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.criteria h3{font-size:18px;font-weight:800}
+.crit{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--body)}
+.crit b{width:24px;height:24px;border-radius:50%;background:#E7F0FB;color:#0057B8;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.crit strong{display:block;color:var(--ink);font-size:15px}
+
+/* =============================================================
+   16 MYTH
+   ============================================================= */
+.myth-row{flex:1;display:grid;grid-template-columns:1fr 48px 1fr;gap:8px;min-height:0;margin-bottom:12px}
+.mycard{padding:18px 22px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.mycard.myth{background:#FFF8F6;border-color:#F6D5CE}
+.mycard.truth{background:#F3F9FF;border-color:#BFD9FA}
+.mtag{font-size:12px;font-weight:800;letter-spacing:.1em;align-self:flex-start;padding:4px 10px;border-radius:999px}
+.myth .mtag{background:#FBE3DD;color:#B03A2E}
+.truth .mtag{background:#DCEBFC;color:#0057B8}
+.mycard h3{font-size:25px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.mycard p{font-size:15px;line-height:1.6;color:var(--body)}
+.defbox{background:#fff;border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.55;color:var(--body);border:1px solid var(--line);margin-top:auto}
+.defbox b{color:#0057B8}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:none;margin-bottom:12px}
+.q3 .qitem{font-size:14px}
+
+/* =============================================================
+   17 MVP 4 TYPES
+   ============================================================= */
+.mvp4{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0;margin-bottom:14px}
+.m4{border-radius:14px;background:#fff;border:1px solid var(--line);padding:13px 18px;display:flex;flex-direction:column;gap:5px;box-shadow:0 6px 16px rgba(15,45,92,.05);min-height:0}
+.m4top{display:flex;align-items:center;gap:10px}
+.m4no{width:28px;height:28px;border-radius:8px;background:var(--sky);color:var(--blue);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.m4 h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.m4 h3 small{font-size:10.5px;color:#8AA0B8;font-weight:700;letter-spacing:.05em;margin-left:6px}
+.m4row{display:grid;grid-template-columns:44px 1fr;gap:3px 10px;font-size:13.5px;line-height:1.45;color:var(--body)}
+.m4 .k{font-size:11.5px;font-weight:800;color:#8AA0B8;letter-spacing:.05em;padding-top:1px}
+.m4ex{margin-top:auto;font-size:12.5px;color:#0A3A73;background:#F1F6FC;border-radius:8px;padding:5px 10px;line-height:1.4}
+
+/* =============================================================
+   18 LOOP
+   ============================================================= */
+.loop-row{flex:1;display:grid;grid-template-columns:.96fr 1.04fr;gap:18px;min-height:0;margin-bottom:12px}
+.loop-card{padding:14px 20px;display:flex;flex-direction:column;gap:4px;min-height:0}
+.loop-card h3{font-size:19px;font-weight:800}
+.loop-svg{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.loop-svg svg{width:100%;height:100%;max-height:340px}
+.hyp{padding:15px 20px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.hyp h3{font-size:18px;font-weight:800}
+.hline{background:#F4F8FD;border-radius:10px;padding:8px 12px;font-size:14.5px;line-height:1.5;color:var(--body)}
+.hline b{color:#0057B8}
+.hline .fill{color:#7C93AC;border-bottom:1.5px dashed #A9C8EC;padding:0 4px}
+.hyp-ex{background:#E7F0FB;border:1px solid #CDE0F7;border-radius:12px;padding:9px 13px;font-size:13px;line-height:1.55;color:#0A3A73}
+.hyp-ex b{display:block;font-size:10.5px;letter-spacing:.1em;color:#0057B8;margin-bottom:2px}
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:none}
+.vd{border-radius:12px;padding:9px 14px;font-size:13px;line-height:1.4;font-weight:600}
+.vd b{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;margin-bottom:1px}
+.vd.go{background:#E7F6EE;color:#0A6B4A}.vd.pv{background:#FFF4DC;color:#8A5A00}.vd.kill{background:#FBEAE6;color:#A93226}
+
+/* =============================================================
+   20 BM 3
+   ============================================================= */
+.bm3{flex:1;display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:4px;align-items:stretch;min-height:0;margin-bottom:14px}
+.bm-card{border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 22px rgba(15,45,92,.06);min-height:0}
+.bc-top{display:flex;align-items:center;justify-content:space-between}
+.bc-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.bc-ico .ic{width:24px;height:24px}
+.bm-card.c1 .bc-ico{background:#E7F0FB;color:#0057B8}
+.bm-card.c2 .bc-ico{background:#E7F6F2;color:#0E9F8E}
+.bm-card.c3 .bc-ico{background:#FFF4DC;color:#B07800}
+.bc-no{font-size:12px;font-weight:800;letter-spacing:.14em;color:#8AA0B8}
+.bm-card h3{font-size:23px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.bm-card h3 small{display:block;font-size:11px;letter-spacing:.1em;color:#8AA0B8;font-weight:700;margin-top:2px}
+.bm-card p{font-size:15px;color:var(--body);line-height:1.55}
+.bm-card .bq{margin-top:auto;font-size:14px;font-weight:700;padding:9px 12px;border-radius:10px;line-height:1.45}
+.c1 .bq{background:#F1F6FC;color:#0A3A73}.c2 .bq{background:#EAF6F3;color:#0A5A4A}.c3 .bq{background:#FFF7E3;color:#7A5200}
+.bm-arrow{display:flex;align-items:center;justify-content:center;color:#9DB4CC}
+.bm-arrow .ic{width:24px;height:24px}
+
+/* =============================================================
+   21 LEAN CANVAS
+   ============================================================= */
+.lc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex:none;margin-bottom:10px}
+.lc-head .lead{margin-top:6px;font-size:17px}
+.lc-legend{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.canvas{flex:1;display:grid;grid-template-columns:1.05fr .95fr 1.05fr .95fr 1.05fr;grid-template-rows:1.12fr .82fr .72fr;gap:6px;min-height:0;margin-bottom:10px}
+.cb{border-radius:10px;padding:7px 10px;border:1px solid;display:flex;flex-direction:column;gap:2px;overflow:hidden;position:relative;min-height:0}
+.cb .cbn{position:absolute;right:6px;top:5px;width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.88);font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;color:#5C7A9B;border:1px solid rgba(0,0,0,.07)}
+.cb h4{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.2;padding-right:22px}
+.cb h4 small{display:block;font-size:8.5px;letter-spacing:.08em;color:#7C93AC;font-weight:700;margin-top:1px}
+.cb p{font-size:11.5px;line-height:1.4;color:#3B4E63}
+.cb .cn{font-size:10.5px;color:#6F8399;line-height:1.35;margin-top:auto}
+.cb.g1c1{grid-column:1;grid-row:1}
+.cb.g2c1{grid-column:1;grid-row:2}
+.cb.g1c2{grid-column:2;grid-row:1}
+.cb.g2c2{grid-column:2;grid-row:2}
+.cb.g1c3{grid-column:3;grid-row:1}
+.cb.g2c3{grid-column:3;grid-row:2}
+.cb.g1c4{grid-column:4;grid-row:1}
+.cb.g2c4{grid-column:4;grid-row:2}
+.cb.g1c5{grid-column:5;grid-row:1}
+.cb.g2c5{grid-column:5;grid-row:2}
+.cb.g3a{grid-column:1 / span 3;grid-row:3}
+.cb.g3b{grid-column:4 / span 2;grid-row:3}
+.cb.p1{background:#FDF0EE;border-color:#F2C9C0}.cb.p2{background:#EEF5FD;border-color:#C6DDF7}
+.cb.p3{background:#EFEDFB;border-color:#CFC9F0}.cb.p4{background:#FFF7E6;border-color:#F0D79C}
+.cb.p5{background:#EAF7F4;border-color:#BCE3D8}.cb.p6{background:#F3F6FA;border-color:#D5DEE9}
+.cb.p7{background:#F0F7FF;border-color:#C6DDF7}.cb.p8{background:#F3F6FA;border-color:#D5DEE9}
+.cb.p9{background:#ECF8F0;border-color:#BFE3CC}
+.cb .sub{margin-top:2px;border-top:1px dashed rgba(0,0,0,.13);padding-top:3px;font-size:10.5px;color:#5C7A9B;line-height:1.35}
+.cb .sub b{font-size:8.5px;letter-spacing:.06em;color:#7C93AC;font-weight:700}
+
+/* =============================================================
+   22 STEPS 9
+   ============================================================= */
+.steps9{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;min-height:0;margin-bottom:12px}
+.stp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 15px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 16px rgba(15,45,92,.05);min-height:0}
+.stp .sn{width:32px;height:32px;border-radius:50%;background:#E7F0FB;color:#0057B8;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.stp.g2 .sn{background:#E7F6F2;color:#0A6B5E}
+.stp.g3 .sn{background:#FFF4DC;color:#8A5A00}
+.stp h3{font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.stp h3 small{font-size:10.5px;color:#8AA0B8;font-weight:700;letter-spacing:.06em;margin-left:5px}
+.stp p{font-size:13px;color:var(--body);line-height:1.45;margin-top:2px}
+
+/* =============================================================
+   23 UVP
+   ============================================================= */
+.uvp-row{flex:1;display:grid;grid-template-columns:1.08fr .92fr;gap:18px;min-height:0;margin-bottom:14px}
+.uvp-tpl{padding:18px 22px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.uvp-tpl h3{font-size:18px;font-weight:800}
+.tpl{font-size:17.5px;line-height:1.9;color:var(--body);font-weight:600}
+.tpl .slot{display:inline-block;padding:0 8px;border-radius:8px;margin:1px 1px;font-weight:800;font-size:16px;white-space:nowrap}
+.slot.a{background:#E7F0FB;color:#0057B8}.slot.b{background:#E8F6F3;color:#0A6B5E}.slot.c{background:#FFF4DC;color:#8A5A00}.slot.d{background:#FDEBE7;color:#A93226}
+.uvex{margin-top:auto;background:#F4F8FD;border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.6;color:var(--body)}
+.uvex b{display:block;font-size:10.5px;letter-spacing:.1em;color:#0E9F8E;margin-bottom:2px}
+.uvp-side{padding:15px 20px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.uvp-side h3{font-size:18px;font-weight:800}
+.test{display:flex;gap:10px;align-items:flex-start;background:#F4F8FD;border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.45;color:var(--body)}
+.test b{flex:none;width:23px;height:23px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px}
+.test strong{display:block;color:var(--ink);font-size:14.5px}
+.badv{background:#FFF8F6;border:1px solid #F6D5CE;border-radius:12px;padding:9px 12px;font-size:13px;color:#8E2F23;line-height:1.5;margin-top:auto}
+.badv b{display:block;font-size:10.5px;letter-spacing:.08em;margin-bottom:1px}
+
+/* =============================================================
+   24 REVENUE MODELS
+   ============================================================= */
+.rev-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:11px;min-height:0;margin-bottom:12px}
+.rv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 16px rgba(15,45,92,.05);min-height:0}
+.rv-top{display:flex;align-items:center;justify-content:space-between}
+.rv h3{font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.rv h3 small{display:block;font-size:10px;color:#8AA0B8;font-weight:700;letter-spacing:.08em;margin-top:1px}
+.rvi{width:28px;height:28px;border-radius:9px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:none}
+.rv p{font-size:13px;color:var(--body);line-height:1.45}
+.rv .rvex{font-size:12px;color:#0A3A73;background:#F1F6FC;border-radius:8px;padding:4px 8px;line-height:1.4;margin-top:auto}
+.rv .rvfit{font-size:11.5px;color:var(--muted);line-height:1.35}
+.rv.tip{background:linear-gradient(160deg,#0A2647,#12407A);border:none;justify-content:center;gap:6px;color:#fff}
+.rv.tip h3{color:#7FC0FF;font-size:14px;letter-spacing:.06em}
+.rv.tip p{color:#DCE9F8;font-size:13px;line-height:1.55}
+
+/* =============================================================
+   25 UNIT ECONOMICS
+   ============================================================= */
+.ue{flex:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;min-height:0;margin-bottom:12px}
+.ue-left{padding:16px 20px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.formula{background:linear-gradient(135deg,#0A2647,#12407A);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-size:28px;font-weight:900;letter-spacing:.01em}
+.formula small{display:block;font-size:11.5px;font-weight:700;color:#7FC0FF;letter-spacing:.08em;margin-bottom:3px}
+.formula .gt{color:#7FC0FF;margin:0 6px}
+.def{background:#F4F8FD;border-radius:12px;padding:9px 13px;font-size:13.5px;line-height:1.5;color:var(--body)}
+.def b{display:block;font-size:13px;color:#0057B8;font-weight:800;margin-bottom:1px}
+.def em{font-style:normal;color:#8AA0B8;font-size:12px}
+.ue-right{padding:14px 20px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.ue-right h3{font-size:17.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.exlab{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#B07800;background:#FFF4DC;padding:3px 8px;border-radius:999px}
+.calc{display:flex;flex-direction:column;gap:5px}
+.cl{display:flex;justify-content:space-between;align-items:center;background:#F4F8FD;border-radius:9px;padding:6px 12px;font-size:13px;color:var(--body);line-height:1.4;gap:10px}
+.cl b{color:var(--ink);font-weight:800;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:1px}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.bar-row .bl{width:62px;color:var(--muted);flex:none;font-size:11.5px}
+.bar-track{flex:1;height:21px;background:#EEF2F7;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+.bar-fill.ltv{width:50%;background:#2E86DE}
+.bar-fill.cac{width:75%;background:#E08B7D}
+.ue-verdict{background:#FFF8F6;border:1px solid #F6D5CE;border-radius:10px;padding:7px 12px;font-size:13px;line-height:1.5;color:#8E2F23}
+.ue-fix{background:#E7F6EE;border:1px solid #B9E0CC;border-radius:10px;padding:7px 12px;font-size:13px;line-height:1.5;color:#0A6B4A}
+
+/* =============================================================
+   26 CASES
+   ============================================================= */
+.cases{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;min-height:0;margin-bottom:14px}
+.cs{border-radius:16px;background:#fff;border:1px solid var(--line);padding:15px 16px;display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 22px rgba(15,45,92,.06);min-height:0}
+.cs-top{display:flex;align-items:center;gap:8px}
+.cs .logo{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex:none;letter-spacing:-.02em}
+.cs:nth-child(1) .logo{background:#FF5A5F}.cs:nth-child(2) .logo{background:#FF6F0F}.cs:nth-child(3) .logo{background:#0064FF}.cs:nth-child(4) .logo{background:#E50914}
+.cs h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.bmtag{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#0057B8;background:#E7F0FB;padding:3px 8px;border-radius:999px;align-self:flex-start}
+.shift{display:flex;flex-direction:column;gap:4px}
+.sh{font-size:12.5px;line-height:1.4;color:var(--body);background:#F4F8FD;border-radius:8px;padding:6px 9px}
+.sh b{display:block;font-size:9.5px;letter-spacing:.08em;color:#8AA0B8;font-weight:800;margin-bottom:1px}
+.take{font-size:12.5px;font-weight:700;color:#0A3A73;line-height:1.45;margin-top:auto;border-top:1px dashed var(--line);padding-top:6px}
+
+/* =============================================================
+   28 AI ERA
+   ============================================================= */
+.ai-row{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0;margin-bottom:12px}
+.ai{padding:17px 18px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.ai-top{display:flex;align-items:center;gap:10px}
+.ai-ico{width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.ai h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.ai h3 small{display:block;font-size:10.5px;letter-spacing:.1em;color:#8AA0B8;font-weight:700}
+.ba{display:flex;flex-direction:column;gap:5px}
+.before,.after{border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.45}
+.before{background:#F6F1EF;color:#7A5A50}
+.before b,.after b{display:block;font-size:10px;letter-spacing:.08em;font-weight:800;margin-bottom:1px}
+.before b{color:#B03A2E}.after b{color:#0057B8}
+.after{background:#EAF4FF;color:#0A3A73}
+.speed{margin-top:auto;font-size:12px;font-weight:700;color:#0A6B5A;background:#E7F6F2;border-radius:9px;padding:6px 10px;text-align:center}
+.flowline{display:flex;align-items:center;gap:7px;flex:none;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13.5px;font-weight:700;color:#2B3B4E;flex-wrap:nowrap}
+.fl-chip{background:#E7F0FB;color:#0057B8;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.fl-chip.ai{background:#EAF4FF;color:#0057B8}
+.fl-chip.human{background:#E7F6F2;color:#0A6B4A}
+.flowline .ic{width:16px;height:16px;color:#9DB4CC}
+.flowline .fl-note{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+
+/* =============================================================
+   29 WORKSHEET 2 / 30 DAYS
+   ============================================================= */
+.ws2-row{flex:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;min-height:0;margin-bottom:12px}
+.ws{padding:14px 18px}
+.plan4{padding:14px 18px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.plan4 h3{font-size:18px;font-weight:800;margin-bottom:2px}
+.wk{display:flex;gap:12px;align-items:center;background:#F4F8FD;border-radius:12px;padding:8px 12px;flex:1;min-height:0}
+.wk .wn{width:52px;height:44px;border-radius:11px;background:#0A2647;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:900;line-height:1.1;flex:none}
+.wk .wn small{font-size:8.5px;color:#7FC0FF;letter-spacing:.08em;font-weight:700}
+.wk .wkt b{display:block;font-size:15px;font-weight:800;color:var(--ink);line-height:1.3}
+.wk .wkt span{font-size:12.5px;color:var(--body);line-height:1.4}
+
+/* =============================================================
+   30 END
+   ============================================================= */
+.end{justify-content:center;padding:0 80px}
+.end-quote{font-size:46px;font-weight:800;line-height:1.34;letter-spacing:-.03em;color:#fff;max-width:1020px;margin-top:18px}
+.end-quote span{color:#7FC0FF}
+.end-sub{margin-top:16px;font-size:20px;color:#B9CDE4}
+.end-chips{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.end-chips span{font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;background:rgba(127,192,255,.12);border:1px solid rgba(127,192,255,.3);color:#CFE6FF}
+.end-meta{margin-top:32px;display:flex;align-items:center;gap:14px;font-size:15px;color:#DCE9F8}
+.end-meta .qa{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#2E86DE,#7FC0FF);color:#04182F;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;flex:none}
+.end-meta b{display:block;font-size:16px;color:#fff}
+.end-orbit{position:absolute;right:-140px;bottom:-180px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(127,192,255,.18);box-shadow:0 0 0 60px rgba(127,192,255,.04),0 0 0 120px rgba(127,192,255,.03)}
+
+/* =============================================================
+   UI CHROME
+   ============================================================= */
+#progress{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.1);z-index:80}
+#pfill{display:block;height:100%;background:linear-gradient(90deg,#2E86DE,#7FC0FF);width:3.33%;transition:width .25s ease}
+#topInfo{position:fixed;top:14px;left:20px;z-index:70;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.55);font-weight:600;display:flex;gap:10px;align-items:center;pointer-events:none}
+#topInfo b{color:#7FC0FF;font-weight:800}
+#bottombar{position:fixed;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:center;z-index:75;pointer-events:none}
+#bottombar>*{pointer-events:auto}
+.ui-group{display:flex;gap:7px;align-items:center}
+.ubtn{font-size:12px;font-weight:700;color:#E6EEF8;background:rgba(10,22,40,.78);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;backdrop-filter:blur(8px);transition:background .15s,border-color .15s;white-space:nowrap}
+.ubtn:hover{background:rgba(20,45,80,.92);border-color:#7FC0FF}
+.ubtn kbd{font-family:inherit;font-size:10px;background:rgba(255,255,255,.14);border-radius:4px;padding:1px 5px;color:#B9D7F5}
+.ubtn.on{background:#0057B8;border-color:#7FC0FF;color:#fff}
+#counter{font-size:12.5px;font-weight:800;color:#fff;background:rgba(10,22,40,.78);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;letter-spacing:.06em;backdrop-filter:blur(8px);white-space:nowrap}
+#counter span{color:rgba(255,255,255,.5);font-weight:600}
+.sarrow{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(10,22,40,.6);color:#E6EEF8;font-size:19px;cursor:pointer;z-index:70;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);transition:background .15s,opacity .15s;opacity:.5;padding:0}
+.sarrow:hover{background:rgba(20,45,80,.95);opacity:1}
+#prevBtn{left:8px}#nextBtn{right:8px}
+#notesPanel{position:fixed;left:14px;right:14px;bottom:58px;max-height:36vh;overflow:auto;background:rgba(7,18,34,.96);border:1px solid rgba(127,192,255,.35);border-radius:14px;padding:13px 20px;color:#E6EEF8;font-size:14px;line-height:1.65;z-index:78;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+body.show-notes #notesPanel{display:block}
+#notesPanel h4{font-size:10.5px;letter-spacing:.14em;color:#7FC0FF;font-weight:800;margin-bottom:5px}
+#notesPanel p{margin-bottom:4px}
+#notesPanel b{color:#7FC0FF}
+#overview{position:fixed;inset:0;background:rgba(5,14,28,.97);z-index:90;display:none;flex-direction:column;padding:18px 26px 16px}
+#overview.open{display:flex}
+.ov-head{display:flex;align-items:center;justify-content:space-between;color:#fff;flex:none;margin-bottom:10px}
+.ov-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.ov-head h2 span{color:#7FC0FF}
+.ov-head .ov-hint{font-size:12px;color:rgba(255,255,255,.5)}
+.ov-grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:11px 12px;align-content:start;padding-right:4px}
+.ov-item{background:transparent;border:0;padding:0;cursor:pointer;text-align:left;color:#fff;display:flex;flex-direction:column;gap:4px}
+.ov-thumb{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.14);background:#fff;transition:border-color .15s,transform .15s}
+.ov-item:hover .ov-thumb{border-color:#7FC0FF;transform:translateY(-2px)}
+.ov-item.current .ov-thumb{border-color:#2E86DE;box-shadow:0 0 0 3px rgba(46,134,222,.45)}
+.ov-thumb-in{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+.ov-thumb-in .slide{display:flex!important;position:relative;width:1280px;height:720px;inset:auto}
+.ov-cap{font-size:10.5px;line-height:1.3;color:#CBD9EA;display:flex;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-cap b{color:#7FC0FF;font-weight:800;flex:none}
+
+/* =============================================================
+   REFINEMENTS (after visual QA)
+   ============================================================= */
+.part-bleed,.end-bleed{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#topInfo,#bottombar,.sarrow{transition:opacity .35s ease}
+body.ui-hidden #topInfo,body.ui-hidden #bottombar,body.ui-hidden .sarrow{opacity:0!important;pointer-events:none!important}
+body.ui-hidden #bottombar>*{pointer-events:none!important}
+.cv-foot{bottom:34px}
+.ov-grid{grid-template-columns:repeat(7,1fr);gap:8px 9px}
+.ov-item{min-width:0;overflow:hidden}
+.ov-cap{font-size:10px;min-width:0}
+/* s06 */
+.lens .ltip{margin-top:auto;font-size:13px;line-height:1.5;color:#0A3A73;background:#F1F6FC;border-radius:10px;padding:8px 11px;flex:none}
+.lens .ltip b{display:block;font-size:10.5px;letter-spacing:.08em;color:#0057B8;margin-bottom:1px}
+/* s08 */
+.vp ul{flex:1;justify-content:center;gap:11px;font-size:16px}
+/* s11 */
+.sc h3{font-size:17.5px}
+.sc .q{font-size:14.5px}
+.sc .ex{font-size:13.5px;padding:7px 10px}
+/* s16 */
+.mylist{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.mylist li{font-size:14.5px;color:var(--body);padding-left:16px;position:relative;line-height:1.5}
+.mylist li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:#9DC4F0}
+.myth .mylist li::before{background:#E0A79B}
+/* s17 */
+.m4 h3{font-size:20px}
+.m4row{font-size:14px;line-height:1.55;gap:4px 10px}
+.m4ex{font-size:13px;padding:6px 10px}
+/* s18 */
+.hline{font-size:15px;padding:9px 12px}
+.hyp-ex{font-size:13.5px}
+/* s20 */
+.bmlist{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.bmlist li{font-size:14.5px;color:var(--body);line-height:1.45;padding-left:16px;position:relative}
+.bmlist li::before{content:"✓";position:absolute;left:0;top:0;font-size:11px;font-weight:800;color:#2E86DE}
+.bm-card.c2 .bmlist li::before{color:#0E9F8E}
+.bm-card.c3 .bmlist li::before{color:#C9911A}
+/* s22 */
+.stex{margin-top:auto;font-size:12px;color:#6F8CAE;background:#F4F8FD;border-radius:7px;padding:4px 8px;line-height:1.4}
+/* s23 */
+.uvtips{margin-top:4px;display:flex;flex-direction:column;gap:5px}
+.uvtips div{font-size:13.5px;line-height:1.5;color:var(--body);padding-left:16px;position:relative}
+.uvtips div::before{content:"→";position:absolute;left:0;color:#2E86DE;font-weight:700}
+.uvtips b{color:#0057B8}
+/* s24 */
+.rv h3{font-size:18px}
+.rv p{font-size:14px}
+.rv .rvex{font-size:12.5px}
+.rv .rvfit{font-size:12px}
+/* s26 */
+.shift{flex:1;justify-content:center}
+.sh{font-size:13px;padding:8px 10px}
+/* s28 */
+.ba{flex:1;justify-content:center}
+.aiuse{background:#F4F8FD;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;color:var(--body)}
+.aiuse b{display:block;font-size:10px;letter-spacing:.08em;color:#0E9F8E;font-weight:800;margin-bottom:1px}
+
+/* =============================================================
+   PRINT
+   ============================================================= */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #viewport{position:static;background:#fff;overflow:visible}
+  #stage{position:static;left:auto;top:auto;transform:none!important;width:1280px;height:auto;box-shadow:none}
+  .slide{position:relative;inset:auto;display:flex!important;width:1280px;height:720px;break-after:page;page-break-after:always;overflow:hidden}
+  .slide:last-of-type{break-after:auto;page-break-after:auto}
+  #progress,#topInfo,#bottombar,.sarrow,#overview,#notesPanel{display:none!important}
+  .notes{display:none!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= ICON SYMBOLS ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 3V5Z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M17 15c2.3.5 4 2.2 4 5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16V5M20 16V9"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 9.5 12 12l3-2.5M12 12v5M9 13.5h6"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2 5 5.5 5 9.5L20 15l-3.6 1-2 3.2-2.4-2.6-2.4 2.6-2-3.2L4 15l3-2.5C7 8.5 9 5 12 3Z"/><circle cx="12" cy="10" r="1.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h4a2 2 0 0 1 2 2V15"/><path d="M6 9v4a2 2 0 0 0 2 2h2"/></symbol>
+</defs></svg>
+
+<div id="progress"><span id="pfill"></span></div>
+<div id="topInfo"><b>KAIST 창업원 · 최명재 교수</b><span>아이디어 발굴 &amp; 비즈니스모델링 · 가톨릭대학교 창업특강</span></div>
+
+<div id="viewport">
+<div id="stage">
+
+<!-- ============================== 01 표지 ============================== -->
+<section class="slide dark cover" id="s01" data-title="표지 — 아이디어 발굴 &amp; 비즈니스모델링">
+  <div class="cover-grid" data-bleed></div>
+  <div class="cover-main">
+    <div class="cv-left">
+      <div class="cv-eyebrow"><span class="dot"></span>2026 가톨릭대학교 창업특강</div>
+      <h1 class="cv-title">아이디어 발굴 &amp;<br><span>비즈니스모델링</span></h1>
+      <p class="cv-sub">좋은 아이디어는 ‘발명’이 아니라 ‘발견’입니다.</p>
+      <div class="cv-meta">
+        <div class="cv-metarow"><span class="mk">일시</span><b>2026. 12. 23(수) 오후 3시</b></div>
+        <div class="cv-metarow"><span class="mk">장소</span><b>가톨릭대학교 김수환관 2층 269호</b></div>
+        <div class="cv-metarow"><span class="mk">강사</span><b>KAIST 창업원 최명재 교수</b></div>
+      </div>
+    </div>
+    <div class="cv-visual">
+      <div class="cv-ring r1"></div>
+      <div class="cv-ring r2"></div>
+      <div class="cv-core">IDEA<br><span>↓</span><br>BM</div>
+      <div class="cv-tag t1"><b>01</b> 문제 발견</div>
+      <div class="cv-tag t2"><b>02</b> 검증 · MVP</div>
+      <div class="cv-tag t3"><b>03</b> 비즈니스 모델</div>
+      <div class="cv-tag t4"><b>04</b> AI 실행</div>
+    </div>
+  </div>
+  <div class="cv-foot">IDEA → VALIDATION → BUSINESS MODEL　·　30 SLIDES</div>
+  <aside class="notes">
+    <p><b>멘트</b> 안녕하세요, KAIST 창업원 최명재입니다. 오늘은 90분 동안 ‘아이디어를 찾는 법’과 ‘그 아이디어를 돈이 되는 구조로 바꾸는 법’을 다룹니다.</p>
+    <p><b>진행 팁</b> 오후 3시 정각 시작. 발표 중 <b>F</b> 전체화면, <b>G</b> 전체 목차, <b>N</b> 발표자 노트. 실습은 종이나 메모장에 적도록 안내.</p>
+    <p><b>시간</b> 약 2분</p>
+  </aside>
+</section>
+
+<!-- ============================== 02 아이스브레이킹 ============================== -->
+<section class="slide" id="s02" data-title="아이스브레이킹 — 오늘 아침, 몇 번이나 불편함을 느꼈나요?">
+  <div class="shead">
+    <div class="kicker">Ice Breaking · 아이스브레이킹</div>
+    <h2 class="title">오늘 아침, 몇 번이나 <span class="hl">불편함</span>을 느꼈나요?</h2>
+    <p class="lead">누구나 하루에 한 번은 “아, 이거 좀 불편한데” 하고 지나칩니다. 그 순간이 오늘 강의의 출발점입니다.</p>
+  </div>
+  <div class="morning-row">
+    <div class="mcard"><span class="mtime">07:30</span><div class="mico"><svg class="ic"><use href="#i-clock"/></svg></div><b>알람을 다섯 번 끄고</b><span>기상 시간은 늘 20분 늦게</span></div>
+    <div class="mcard"><span class="mtime">08:10</span><div class="mico"><svg class="ic"><use href="#i-users"/></svg></div><b>만원 버스에 서서</b><span>온몸을 맡겨야 하는 40분</span></div>
+    <div class="mcard"><span class="mtime">08:50</span><div class="mico"><svg class="ic"><use href="#i-clock"/></svg></div><b>엘리베이터 앞 3분</b><span>지각인지 아닌지 초조한 시간</span></div>
+    <div class="mcard"><span class="mtime">09:20</span><div class="mico"><svg class="ic"><use href="#i-search"/></svg></div><b>카페 줄, 수업 5분 전</b><span>오늘도 아메리카노를 포기</span></div>
+    <div class="mcard"><span class="mtime">11:00</span><div class="mico"><svg class="ic"><use href="#i-chat"/></svg></div><b>팀플 카톡 47개</b><span>뭐가 결정됐는지 처음부터 다시 읽기</span></div>
+  </div>
+  <div class="banner blue">
+    <svg class="ic"><use href="#i-bulb"/></svg>
+    <span>그 불편함에 <b>이름을 붙이는 순간</b>, 창업의 씨앗이 됩니다.</span>
+    <span class="bchip">30초 · 옆 사람과 하나씩 나눠보기</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “오늘 아침 알람을 세 번 이상 끄신 분?” 손 들어보시게 한 뒤, “방금 떠오른 그 순간이 창업의 재료”라고 연결.</p>
+    <p><b>진행 팁</b> 옆 사람과 30초씩 나눠보게 하고, 두세 명에게만 짧게 듣기. 학생 반응을 1부 주제와 바로 연결.</p>
+    <p><b>시간</b> 약 4분</p>
+  </aside>
+</section>
+
+<!-- ============================== 03 오늘의 여정 ============================== -->
+<section class="slide" id="s03" data-title="오늘의 여정 (Agenda) — 4개 파트">
+  <div class="shead">
+    <div class="kicker">Agenda · 오늘의 여정</div>
+    <h2 class="title">문제를 찾고 → 검증하고 → <span class="hl">돈이 되는 구조</span>를 설계합니다</h2>
+    <p class="lead">총 30슬라이드, 약 70분 강의 + Q&amp;A. 중간에 두 번, 짧은 실습이 있습니다.</p>
+  </div>
+  <div class="agenda">
+    <div class="ag">
+      <div class="agnum">PART 01</div>
+      <h3>문제 · 아이디어 발굴</h3>
+      <div class="agtime">약 28분 · 슬라이드 04–14</div>
+      <ul>
+        <li>불편함에서 문제 찾기: 관찰 3렌즈</li>
+        <li>JTBD · 고통의 크기</li>
+        <li>고객 인터뷰 · 문제 정의</li>
+        <li>SCAMPER · 타깃 좁히기</li>
+        <li>워크시트 ① (3분 실습)</li>
+      </ul>
+      <div class="agpages">SLIDES 04 – 14</div>
+    </div>
+    <div class="ag">
+      <div class="agnum">PART 02</div>
+      <h3>검증과 MVP</h3>
+      <div class="agtime">약 12분 · 슬라이드 15–18</div>
+      <ul>
+        <li>MVP의 오해와 진실</li>
+        <li>코드 없이 검증하는 MVP 4종</li>
+        <li>Build → Measure → Learn</li>
+        <li>가설과 성공 기준 세우기</li>
+      </ul>
+      <div class="agpages">SLIDES 15 – 18</div>
+    </div>
+    <div class="ag">
+      <div class="agnum">PART 03</div>
+      <h3>비즈니스모델링</h3>
+      <div class="agtime">약 22분 · 슬라이드 19–26</div>
+      <ul>
+        <li>가치 창출 · 전달 · 포획</li>
+        <li>린 캔버스 9블록·작성 순서</li>
+        <li>가치제안(UVP) · 수익모델 7패턴</li>
+        <li>유닛 이코노믹스 · BM 전환 사례</li>
+      </ul>
+      <div class="agpages">SLIDES 19 – 26</div>
+    </div>
+    <div class="ag">
+      <div class="agnum">PART 04</div>
+      <h3>AI 시대 실행 &amp; 실습</h3>
+      <div class="agtime">약 14분 · 슬라이드 27–30</div>
+      <ul>
+        <li>2026년, 1인·소수 팀이 가능한 이유</li>
+        <li>미니 워크시트 ② &amp; 30일 체크리스트</li>
+        <li>첫 고객 10명 만나기</li>
+        <li>Q&amp;A</li>
+      </ul>
+      <div class="agpages">SLIDES 27 – 30</div>
+    </div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-check"/></svg>
+    <span>오늘 가져갈 것: <b>내 주변 진짜 문제 1개</b>, <b>한 문장 문제 정의</b>, <b>이번 주 첫 실험 1개</b></span>
+    <span class="bchip">메모장·휴대폰 메모 준비</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “1부에서 문제를 찾고, 2부에서 검증하고, 3부에서 돈 버는 구조, 4부에서 AI로 실행 계획까지 갑니다.”</p>
+    <p><b>진행 팁</b> 실습이 2번(14·29슬라이드) 있다고 예고. 시간이 밀리면 2부의 17번(검증 4종)을 짧게, 3부 26번(사례)을 줄이는 순서로 조절.</p>
+    <p><b>시간</b> 약 2분</p>
+  </aside>
+</section>
+
+<!-- ============================== 04 PART 1 표지 ============================== -->
+<section class="slide dark part" id="s04" data-title="PART 1 — 아이디어 발굴">
+  <div class="part-bleed" data-bleed><div class="partnum">01</div></div>
+  <div class="part-body">
+    <div class="kicker">Part 01 · 아이디어 발굴</div>
+    <h2 class="part-title">좋은 아이디어는<br><span>‘발명’</span>이 아니라 <span>‘발견’</span>입니다</h2>
+    <p class="part-sub">내 주변의 불편함을 관찰하고, 고객의 ‘할 일(Job)’과 문제를 한 문장으로 정의합니다.</p>
+    <div class="part-chips"><span>관찰 3렌즈</span><span>JTBD</span><span>비타민 vs 진통제</span><span>고객 인터뷰</span><span>문제 정의</span><span>SCAMPER</span><span>워크시트 ①</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “1부입니다. 좋은 아이디어는 책상에서 나오지 않습니다. 이미 누군가 겪고 있는 불편을 발견하는 것에 가깝습니다.”</p>
+    <p><b>시간</b> 약 30초</p>
+  </aside>
+</section>
+
+<!-- ============================== 05 창업의 출발점 ============================== -->
+<section class="slide" id="s05" data-title="창업의 출발점 — 기술이 아니라 문제에서 시작한다">
+  <div class="shead">
+    <div class="kicker">Part 1 · 출발점</div>
+    <h2 class="title">창업은 기술(Solution)이 아니라 <span class="hl">문제(Problem)</span>에서 시작합니다</h2>
+    <p class="lead">같은 팀, 같은 기술이라도 출발점을 어디에 두느냐에 따라 일의 순서가 완전히 달라집니다.</p>
+  </div>
+  <div class="cmp-row">
+    <div class="card cmp bad">
+      <span class="cmp-tag">흔한 순서 · SOLUTION FIRST</span>
+      <h3>“내 기술이 좋으니 누군가 쓰겠지”</h3>
+      <div class="steps-v">
+        <div class="smin"><b>1</b>기술 · 아이디어를 먼저 확정</div>
+        <div class="arrow-d">↓</div>
+        <div class="smin"><b>2</b>제품을 완성</div>
+        <div class="arrow-d">↓</div>
+        <div class="smin"><b>3</b>홍보를 시작</div>
+        <div class="arrow-d">↓</div>
+        <div class="smin"><b>4</b>반응 없음 — 그제야 고객을 찾음</div>
+      </div>
+      <ul>
+        <li>만든 사람만 만족하는 기능</li>
+        <li>고객이 무엇을 원하는지 모름</li>
+        <li>출시 후에야 알게 됨 — 수정 비용이 큼</li>
+      </ul>
+    </div>
+    <div class="card cmp good">
+      <span class="cmp-tag">더 나은 순서 · PROBLEM FIRST</span>
+      <h3>“누가, 언제, 왜 불편한가?”</h3>
+      <div class="steps-v">
+        <div class="smin"><b>1</b>관찰 · 인터뷰로 문제 발견</div>
+        <div class="arrow-d">↓</div>
+        <div class="smin"><b>2</b>문제를 한 문장으로 정의</div>
+        <div class="arrow-d">↓</div>
+        <div class="smin"><b>3</b>작은 해결책(MVP)으로 검증</div>
+        <div class="arrow-d">↓</div>
+        <div class="smin"><b>4</b>반응을 보고 키우거나 바꿈</div>
+      </div>
+      <ul>
+        <li>고객이 이미 해결하려고 애쓰는 문제</li>
+        <li>인터뷰가 기능을 정해 줌</li>
+        <li>작게 실패하고 빠르게 배움</li>
+      </ul>
+    </div>
+  </div>
+  <div class="banner navy">
+    <svg class="ic"><use href="#i-target"/></svg>
+    <span>기술은 답이고, 문제는 질문입니다. <b>순서가 바뀌면</b> 만들 것은 많고 배울 것은 없습니다.</span>
+    <span class="bchip">“무엇을 만들까?”보다 “누가 아파할까?”</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “창업이 실패하는 가장 흔한 이유는 기술이 부족해서가 아니라, 시장이 원하지 않는 것을 만들기 때문입니다.”</p>
+    <p><b>진행 팁</b> 왼쪽은 만드는 데 오래 걸리고 실패가 늦게 보임, 오른쪽은 실패가 싸고 빠름. 두 순서의 ‘차이’를 학생에게 한 번 말하게 하기.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 06 관찰 3렌즈 ============================== -->
+<section class="slide" id="s06" data-title="‘내 일상’에서 문제 찾는 3가지 렌즈">
+  <div class="shead">
+    <div class="kicker">Part 1 · 관찰</div>
+    <h2 class="title">‘내 일상’에서 문제 찾는 <span class="hl">3가지 렌즈</span></h2>
+    <p class="lead">거창한 시장조사보다, 내 하루에서 렌즈를 바꿔 끼워 보는 것부터 시작합니다.</p>
+  </div>
+  <div class="lens-row">
+    <div class="card lens">
+      <div class="lens-top"><span class="num">1</span><svg class="ic big"><use href="#i-bulb"/></svg></div>
+      <h3>불편함 <small>Uncomfortable</small></h3>
+      <p class="lq">“이 상황, 짜증 나는 순간은 어디?”</p>
+      <ul>
+        <li>시험 기간 인쇄소 대기</li>
+        <li>수강신청 새로고침</li>
+        <li>공강 1시간, 갈 곳 없음</li>
+      </ul>
+      <div class="ltip"><b>찾는 법</b>하루를 시간순으로 적고, 짜증이 난 순간에 표시해 보세요.</div>
+    </div>
+    <div class="card lens">
+      <div class="lens-top"><span class="num">2</span><svg class="ic big"><use href="#i-loop"/></svg></div>
+      <h3>반복 <small>Repetitive</small></h3>
+      <p class="lq">“일주일에 세 번 이상 반복되는 일은?”</p>
+      <ul>
+        <li>팀플 카톡 공지 확인</li>
+        <li>자취 장보기 · 메뉴 고민</li>
+        <li>알바 근무표 맞추기</li>
+      </ul>
+      <div class="ltip"><b>찾는 법</b>지난 일주일을 떠올리며 세 번 이상 한 일을 셉니다.</div>
+    </div>
+    <div class="card lens">
+      <div class="lens-top"><span class="num">3</span><svg class="ic big"><use href="#i-clock"/></svg></div>
+      <h3>시간 낭비 <small>Wasted</small></h3>
+      <p class="lq">“10분 넘게 쓰는데 아깝다는 일은?”</p>
+      <ul>
+        <li>통학 환승 대기</li>
+        <li>과제 참고자료 찾기</li>
+        <li>학과 공지 · 장학금 정보 확인</li>
+      </ul>
+      <div class="ltip"><b>찾는 법</b>10분 이상 쓴 일 옆에 실제 걸린 시간을 적어 봅니다.</div>
+    </div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-spark"/></svg>
+    <span>대단한 아이디어는 필요 없습니다. 내가 <b>매주 겪는 작은 불편</b>으로 충분합니다.</span>
+    <span class="bchip">지금 1분 · 렌즈별로 한 줄씩 메모</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> 세 렌즈를 하나씩 읽고, “가장 많이 겪는 것이 ‘반복’, 가장 돈이 오가는 곳이 ‘시간 낭비’”라고 포인트.</p>
+    <p><b>진행 팁</b> 여기서 1분간 조용히 메모하게 하기. 이 메모는 슬라이드 14의 워크시트 ①으로 이어집니다.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 07 JTBD ============================== -->
+<section class="slide" id="s07" data-title="JTBD — 고객은 제품이 아니라 ‘일’을 고용한다">
+  <div class="shead">
+    <div class="kicker">Part 1 · JTBD (Jobs To Be Done)</div>
+    <h2 class="title">고객은 제품이 아니라 ‘일(Job)’을 해결할 도구를 <span class="hl">고용</span>합니다</h2>
+    <p class="lead">같은 제품도 어떤 상황에서 ‘고용’되느냐에 따라 경쟁자가 완전히 달라집니다.</p>
+  </div>
+  <div class="jtd-row">
+    <div class="card jtd-left">
+      <h3>고객의 ‘고용’을 따라가면, 진짜 필요가 보입니다</h3>
+      <div class="jobmap">
+        <div class="jbox job">
+          <span class="jlabel">JOB · 해결하려는 일</span>
+          <b>아침 통근길,<br>20분을 버텨야 한다</b>
+          <small>한 손으로, 부스러기 없이, 배고픔을 오래 달래줄 것</small>
+        </div>
+        <div class="jarrow"><span>고용</span><svg class="ic"><use href="#i-arrow"/></svg></div>
+        <div class="jhires">
+          <span class="hlab">후보가 아니라 경쟁자들</span>
+          <div class="hire on">밀크쉐이크 <small>선택됨</small></div>
+          <div class="hire">바나나 <small>빨리 먹음</small></div>
+          <div class="hire">베이글 <small>한 손 조작 어려움</small></div>
+          <div class="hire">도넛 <small>부스러기</small></div>
+          <div class="hire">커피 <small>배는 안 참</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="jex">
+      <span class="etag">사례 · 밀크쉐이크 이야기</span>
+      <h4>경쟁자는 다른 쉐이크 가게가 아니었습니다</h4>
+      <p>크리스텐슨(Clayton Christensen)이 소개한 유명한 사례. 한 패스트푸드점의 밀크쉐이크 매출 상당 부분이 아침 시간대에 나온다는 걸 발견하고 이유를 파고들었더니, 고객은 출근길 차 안에서 한 손으로 20분 넘게 먹을 수 있는 ‘것’이 필요했습니다. 그래서 경쟁자는 다른 쉐이크가 아니라 바나나·베이글·도넛·커피였습니다.</p>
+      <div class="jkey">핵심: 기능(밀크쉐이크)이 아니라 <b>상황(아침 통근)</b>을 봅니다.</div>
+    </div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-chat"/></svg>
+    <span>“<b>~할 때</b>, <b>~하고 싶다</b>, 그래서 <b>~을 고용한다</b>” — 기능 목록이 아니라 상황과 목표로 쓰세요.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “고객은 제품을 사는 게 아니라 ‘내 상황에서 해결하고 싶은 일’을 해결할 도구를 고용합니다.” 사례는 30초 안에 핵심만.</p>
+    <p><b>진행 팁</b> “여러분이 아침에 출근·등교길에 고용하는 도구는 무엇인가요?” 질문 한 번 던지기.</p>
+    <p><b>시간</b> 약 4분</p>
+  </aside>
+</section>
+
+<!-- ============================== 08 비타민 vs 진통제 ============================== -->
+<section class="slide" id="s08" data-title="고통의 크기 측정 — 비타민 vs 진통제">
+  <div class="shead">
+    <div class="kicker">Part 1 · 고통의 크기</div>
+    <h2 class="title">‘있으면 좋은 것’보다 <span class="hl">‘없으면 아픈 것’</span>을 찾습니다</h2>
+    <p class="lead">대부분의 성공한 창업은 비타민이 아니라 진통제에서 시작됩니다. 고객이 이미 시간·돈·우회법을 쓰고 있는 곳을 보세요.</p>
+  </div>
+  <div class="vp-row">
+    <div class="card vp vitamin">
+      <span class="vp-tag">VITAMIN</span>
+      <h3>비타민 — 있으면 좋은 것</h3>
+      <p class="vp-desc">없어도 살아가는 데 큰 문제는 없는 것. 쓰다 안 써도 그만입니다.</p>
+      <ul>
+        <li>새로운 다이어리 앱</li>
+        <li>예쁜 필기 도구 구독</li>
+        <li>관심사 기반 동아리 추천</li>
+        <li>공모전·장학금 알림 서비스</li>
+      </ul>
+      <div class="vp-mood">“있으면 좋겠다”</div>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="card vp pain">
+      <span class="vp-tag">PAINKILLER</span>
+      <h3>진통제 — 없으면 아픈 것</h3>
+      <p class="vp-desc">지금 당장 아프고, 안 해결하면 계속 신경 쓰이는 것.</p>
+      <ul>
+        <li>팀플 자료 취합이 매번 엉킴</li>
+        <li>자취 시험 기간 저녁·장보기</li>
+        <li>알바 근무표 바뀔 때마다 단톡 폭탄</li>
+        <li>공강 시간마다 갈 곳·할 일 고민</li>
+      </ul>
+      <div class="vp-mood">“돈 내고서라도 당장 해결하고 싶다”</div>
+    </div>
+  </div>
+  <div class="q-grid">
+    <div class="qitem"><b>Q1</b> 얼마나 자주 겪나요?</div>
+    <div class="qitem"><b>Q2</b> 지금은 어떻게 해결하고 있나요?</div>
+    <div class="qitem"><b>Q3</b> 시간·돈을 이미 쓰고 있나요?</div>
+    <div class="qitem"><b>Q4</b> 안 해결하면 진짜 아픈가요?</div>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “비타민은 있어도 안 써도 그만, 진통제는 돈을 내고서라도 해결합니다. Q2·Q3에서 고객이 이미 쓰는 시간과 돈이 나오면 그게 가장 좋은 신호입니다.”</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 09 인터뷰 ============================== -->
+<section class="slide" id="s09" data-title="관찰과 인터뷰 — ‘이런 앱 나오면 쓸래요?’는 최악의 질문">
+  <div class="shead">
+    <div class="kicker">Part 1 · 관찰과 인터뷰</div>
+    <h2 class="title">“이런 앱 나오면 쓸래요?”는 <span class="hl">최악의 질문</span>입니다</h2>
+    <p class="lead">사람은 친절하게 ‘좋아요’라고 말하지만, 지갑은 솔직하지 않습니다. 질문을 바꾸는 것만으로 인터뷰의 질이 달라집니다.</p>
+  </div>
+  <div class="iv-row">
+    <div class="card iv-card">
+      <h3>질문을 이렇게 바꿔보세요</h3>
+      <div class="qa">
+        <div class="pair">
+          <div class="badq">이런 앱 나오면 쓸래요?</div>
+          <div class="goodq">지난 학기 팀플 자료 모으느라 몇 시간 썼어요? 그때 어떻게 하셨어요?</div>
+        </div>
+        <div class="pair">
+          <div class="badq">이 아이디어 어때요? 괜찮죠?</div>
+          <div class="goodq">이 문제를 최근에 겪은 적 있나요? 그날 어떤 일이 있었죠?</div>
+        </div>
+        <div class="pair">
+          <div class="badq">한 달에 1만 원이면 쓸 수 있죠?</div>
+          <div class="goodq">지금 이 문제를 해결하려고 돈을 낸 적 있나요? 얼마를, 어디에요?</div>
+        </div>
+      </div>
+    </div>
+    <div class="card iv-card">
+      <h3>더 맘 테스트(The Mom Test) 5원칙</h3>
+      <div class="sub">롭 피츠패트릭 《The Mom Test》 — 엄마에게도 거짓말 못 하게 하는 인터뷰법</div>
+      <ol class="rules">
+        <li><b>1</b><span>내 아이디어가 아니라 <strong>‘그들의 삶’</strong>을 묻는다</span></li>
+        <li><b>2</b><span>미래의 의견이 아니라 <strong>과거의 사실</strong>을 묻는다</span></li>
+        <li><b>3</b><span>칭찬과 호의는 데이터가 아니라 <strong>인사</strong>다</span></li>
+        <li><b>4</b><span>기능 요청 뒤에 숨은 <strong>‘왜’</strong>를 캔다</span></li>
+        <li><b>5</b><span>아이디어 설명은 마지막에, <strong>먼저 문제</strong>를 묻는다</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="banner navy">
+    <svg class="ic"><use href="#i-chat"/></svg>
+    <span>좋은 인터뷰는 “우리 서비스를 쓸지”가 아니라, <b>“그 사람이 지난주에 실제로 무엇을 했는지”</b>를 듣는 것입니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “사람은 착해서 ‘쓸래요?’에 예라고 답합니다. 그래서 미래 의견이 아니라 지난주에 실제로 한 행동을 물어야 합니다.”</p>
+    <p><b>진행 팁</b> 나쁜 질문 하나를 소리 내어 읽고, 옆 사람과 1분간 좋은 질문으로 바꿔 말해보게 하기.</p>
+    <p><b>시간</b> 약 4분</p>
+  </aside>
+</section>
+
+<!-- ============================== 10 문제 정의 문장 ============================== -->
+<section class="slide" id="s10" data-title="문제 정의 문장 공식">
+  <div class="shead">
+    <div class="kicker">Part 1 · 문제 정의</div>
+    <h2 class="title">문제를 <span class="hl">한 문장</span>으로 정의합니다</h2>
+    <p class="lead">누가, 어떤 상황에서, 무엇 때문에, 얼마나 고통스러운지 — 흔들리지 않게 적어 두면 인터뷰와 MVP의 기준이 됩니다.</p>
+  </div>
+  <div class="f-row">
+    <div class="fbox"><b>[누구]</b><span>구체적인 사람</span></div>
+    <div class="fbox"><b>[어떤 상황]</b><span>반복되는 순간</span></div>
+    <div class="fbox"><b>[무엇 때문에]</b><span>원인 · 장애물</span></div>
+    <div class="fbox"><b>[얼마나]</b><span>숫자 · 빈도</span></div>
+  </div>
+  <div class="sent-card">
+    <span class="seg who">자취 2년 차 대학생은</span>
+    <span class="seg when">시험 기간 저녁을 해결할 때</span>
+    <span class="seg why">장보기와 설거지 부담 때문에</span>
+    <span class="seg how">하루 40분을 쓰고도 제대로 못 먹어</span>
+    <span class="rest">고통받는다.</span>
+  </div>
+  <div class="chk-row">
+    <div class="chk ok"><b>✓</b><div><strong>측정 가능한가</strong>“하루 40분”, “주 4회”처럼 숫자·빈도가 들어갔나요?</div></div>
+    <div class="chk ok"><b>✓</b><div><strong>한 사람인가</strong>“전체 대학생”이 아니라 이름 붙일 수 있는 한 부류인가요?</div></div>
+    <div class="chk no"><b>✕</b><div><strong>해결책은 뺐나</strong>“앱을 만든다” 같은 해결책이 문제 문장에 들어가면 안 됩니다.</div></div>
+  </div>
+  <div class="banner blue">
+    <svg class="ic"><use href="#i-target"/></svg>
+    <span>이 문장을 외우고 다니세요. 이번 주 인터뷰는 <b>이 문장이 맞는지 확인하는 일</b>입니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> 공식 네 칸을 하나씩 짚고, “해결책이 들어가면 안 됩니다. ‘앱을 만든다’가 아니라 고객이 고통받는 모습을 적습니다.”</p>
+    <p><b>진행 팁</b> 예시를 다른 예(예: 알바 근무표)로 바꿔 30초 연습. 학생이 말한 불편을 바로 이 공식에 넣어 보여주면 효과적.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 11 SCAMPER ============================== -->
+<section class="slide" id="s11" data-title="아이디어 확장 기법 — SCAMPER 7가지 질문">
+  <div class="shead">
+    <div class="kicker">Part 1 · 아이디어 확장</div>
+    <h2 class="title">막혔을 때 던지는 <span class="hl">7가지 질문</span> — SCAMPER</h2>
+    <p class="lead">기존 아이디어를 일부러 비틀어 새 후보를 만드는 체크리스트. ‘대학생 팀플 관리 서비스’를 예로 적용해 봅니다.</p>
+  </div>
+  <div class="scam-grid">
+    <div class="sc"><span class="letter">S</span><div class="sc-head"><span class="lbadge">S</span><h3>대체 <small>Substitute</small></h3></div><div class="q">이 요소를 다른 것으로 바꾸면?</div><div class="ex"><b>예</b> 팀플 회의 → 비동기 음성 메모로 대체</div></div>
+    <div class="sc"><span class="letter">C</span><div class="sc-head"><span class="lbadge">C</span><h3>결합 <small>Combine</small></h3></div><div class="q">두 가지를 붙이면?</div><div class="ex"><b>예</b> 팀플 관리 + 장학금·공모전 정보</div></div>
+    <div class="sc"><span class="letter">A</span><div class="sc-head"><span class="lbadge">A</span><h3>적용 <small>Adapt</small></h3></div><div class="q">다른 분야의 방식을 빌리면?</div><div class="ex"><b>예</b> 게임 퀘스트처럼 과제를 쪼개 보상</div></div>
+    <div class="sc"><span class="letter">M</span><div class="sc-head"><span class="lbadge">M</span><h3>변형 <small>Modify</small></h3></div><div class="q">크기·빈도·형태를 바꾸면?</div><div class="ex"><b>예</b> 하루 10번 알림 → 저녁 한 번 요약</div></div>
+    <div class="sc"><span class="letter">P</span><div class="sc-head"><span class="lbadge">P</span><h3>다른 용도 <small>Put to other use</small></h3></div><div class="q">다른 누가 쓸 수 있나?</div><div class="ex"><b>예</b> 학생 팀플 → 동아리·학회 행사 관리</div></div>
+    <div class="sc"><span class="letter">E</span><div class="sc-head"><span class="lbadge">E</span><h3>제거 <small>Eliminate</small></h3></div><div class="q">없애도 되는 건?</div><div class="ex"><b>예</b> 회원가입·앱 설치 없이 링크로 시작</div></div>
+    <div class="sc"><span class="letter">R</span><div class="sc-head"><span class="lbadge">R</span><h3>재배치 <small>Reverse</small></h3></div><div class="q">순서를 뒤집으면?</div><div class="ex"><b>예</b> 팀장이 지시 → 팀원이 먼저 할 일 선언</div></div>
+    <div class="sc tipcell"><h3>사용 팁</h3><p>7개를 다 쓰지 말고, 아이디어가 막힌 지점에 맞는 2~3개만 골라 10분간 적용해 보세요.</p></div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-spark"/></svg>
+    <span>SCAMPER는 ‘창의력 테스트’가 아니라 <b>질문을 강제로 바꿔 보는 도구</b>입니다. 질문이 바뀌면 답도 바뀝니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “아이디어가 안 나오는 게 아니라, 같은 질문만 반복하고 있는 경우가 많습니다. 7가지 질문으로 일부러 비틀어 보세요.”</p>
+    <p><b>진행 팁</b> 학생 중 하나에게 ‘팀플 서비스’ 외 다른 예시를 받아 즉석에서 두세 개 질문을 적용해 보여주기.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 12 발산→수렴 ============================== -->
+<section class="slide" id="s12" data-title="아이디어 발산 → 수렴 — 크레이지 8 &amp; 2×2 매트릭스">
+  <div class="shead">
+    <div class="kicker">Part 1 · 발산과 수렴</div>
+    <h2 class="title">먼저 <span class="hl">양으로 발산</span>하고, 기준으로 <span class="hl">수렴</span>합니다</h2>
+    <p class="lead">아이디어는 ‘좋은 것 하나’를 처음부터 찾으려 하지 말고, 많이 만든 뒤 기준으로 걸러냅니다.</p>
+  </div>
+  <div class="diverge">
+    <div class="card c8">
+      <h3>발산 · 크레이지 8 <span>Crazy 8</span></h3>
+      <div class="c8-grid">
+        <span>IDEA 1</span><span>IDEA 2</span><span>IDEA 3</span><span>IDEA 4</span>
+        <span>IDEA 5</span><span>IDEA 6</span><span>IDEA 7</span><span>IDEA 8</span>
+      </div>
+      <ul>
+        <li>8분 동안 8칸, 1칸에 1분</li>
+        <li>예쁘게 그리지 말고 키워드·그림만</li>
+        <li>말도 안 되는 것도 일단 적기</li>
+        <li>첫 두 개는 버린다는 마음으로</li>
+      </ul>
+    </div>
+    <div class="card mx-wrap">
+      <h3>수렴 · 임팩트 × 실현가능성 2×2</h3>
+      <div class="mx-sub">세로: 임팩트(고통의 크기 × 빈도)　·　가로: 실현가능성(2주 안에 만들 수 있나)</div>
+      <div class="matrix">
+        <div class="qd a"><b>실험 · 제휴</b><span>임팩트 큰데 혼자서는 어려움</span><div class="qex">→ 다른 팀·학과와 함께 검증</div></div>
+        <div class="qd b"><b>지금 해볼 것 ★</b><span>임팩트 크고, 2주 안에 가능</span><div class="qex">→ 이번 주 첫 실험 대상</div></div>
+        <div class="qd d"><b>과감히 버리기</b><span>임팩트도 작고 어려움</span><div class="qex">→ 지금은 아니야</div></div>
+        <div class="qd c"><b>틈새 · 부가 기능</b><span>쉽지만 고통은 작음</span><div class="qex">→ 여유 있을 때</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="banner navy">
+    <svg class="ic"><use href="#i-target"/></svg>
+    <span>발산은 양으로, 수렴은 기준으로. <b>오른쪽 위 칸</b>에 들어온 하나가 이번 주에 검증할 아이디어입니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “처음부터 좋은 아이디어를 고르려고 하면 아무것도 안 나옵니다. 8분 동안 8개를 쏟아내고, 마지막에 임팩트와 실현가능성 두 축으로 걸러냅니다.”</p>
+    <p><b>진행 팁</b> 시간이 남으면 실제로 1분만 크레이지 8을 시켜 보기. “2주 안에 만들 수 있나”가 대학생 팀에게 가장 중요한 기준.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 13 타깃 좁히기 ============================== -->
+<section class="slide" id="s13" data-title="타깃 좁히기 — ‘20대 대학생 전체’는 고객이 아니다">
+  <div class="shead">
+    <div class="kicker">Part 1 · 타깃 좁히기</div>
+    <h2 class="title">‘20대 대학생 전체’는 고객이 아니라 <span class="hl">시장</span>입니다</h2>
+    <p class="lead">고객은 좁혀야 만날 수 있고, 만나야 검증할 수 있습니다. 이름과 얼굴이 있는 한 사람부터 시작하세요.</p>
+  </div>
+  <div class="tgt">
+    <div class="card fun">
+      <h3>시장에서 ‘만날 수 있는 한 사람’까지</h3>
+      <div class="funnel">
+        <div class="fbar f1"><b>20대 대학생 전체</b><small>시장 · 수만 명</small></div>
+        <div class="fdown">▼ 좁히기</div>
+        <div class="fbar f2"><b>우리 캠퍼스 자취생</b><small>세그먼트 · 수백 명</small></div>
+        <div class="fdown">▼ 좁히기</div>
+        <div class="fbar f3"><b>시험 기간 저녁을 대충 먹는 자취 2년 차</b><small>니치 · 수십 명</small></div>
+        <div class="fdown">▼ 좁히기</div>
+        <div class="fbar f4"><b>이번 주에 인터뷰할 수 있는 5명</b><small>얼리어답터</small></div>
+      </div>
+      <div class="fnote">위에서 아래로 갈수록 ‘만날 수 있는 사람’에 가까워집니다.</div>
+    </div>
+    <div class="card persona">
+      <div class="p-head">
+        <div class="avatar">김</div>
+        <div><h3>김자취 <span class="p-exlab">예시 페르소나</span></h3><small>22세 · 3학년 · 자취 2년 차 · 알바 병행</small></div>
+      </div>
+      <div class="p-grid">
+        <div class="pitem"><b>목표</b>시험 기간에도 제대로 한 끼 먹기</div>
+        <div class="pitem"><b>하루</b>9시 수업 · 18시 알바 · 22시 과제</div>
+        <div class="pitem"><b>불편</b>장보기 · 설거지 · 메뉴 결정 피로</div>
+        <div class="pitem"><b>현재 해결</b>편의점 삼각김밥, 배달, 라면</div>
+        <div class="pitem"><b>예산</b>한 끼 5,000원 이하</div>
+        <div class="pitem"><b>성공의 순간</b>10분 안에 저녁 해결</div>
+      </div>
+      <div class="ea"><b>얼리어답터 기준 3가지</b>　① 이미 불편을 감수하며 해결 중인 사람　② 직접 만나 이야기할 수 있는 사람　③ 자기 돈(또는 시간)으로 결정할 수 있는 사람</div>
+    </div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-users"/></svg>
+    <span>페르소나는 꾸미는 일이 아니라 <b>인터뷰할 사람을 고르는 도구</b>입니다. 이름·나이·상황을 한 줄로 적어 보세요.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “‘20대 대학생 전체’에게는 인터뷰를 신청할 수 없습니다. 이름과 얼굴이 있는 한 사람으로 좁혀야 이번 주에 만날 수 있습니다.”</p>
+    <p><b>진행 팁</b> 학생들에게 “여러분 옆 사람이 바로 그 얼리어답터인가요?”라고 물어보기. 예시 페르소나는 어디까지나 예시임을 짚기.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 14 워크시트 ① ============================== -->
+<section class="slide" id="s14" data-title="미니 워크시트 ① — 내 주변 진짜 문제 3개 적고 1개 고르기">
+  <div class="shead">
+    <div class="kicker">Part 1 · 미니 워크시트 ①</div>
+    <h2 class="title">내 주변 진짜 문제 <span class="hl">3개 적고, 1개 고르기</span></h2>
+    <p class="lead">지금 배운 렌즈(불편함·반복·시간 낭비)로 떠오르는 것을 세 줄 적습니다. 완벽하게 쓰지 않아도 됩니다.</p>
+  </div>
+  <div class="ws-row">
+    <div class="card ws">
+      <div class="ws-head"><h3>워크시트 ① · 내 주변의 불편함</h3><span class="timer"><svg class="ic"><use href="#i-clock"/></svg>3분 타이머</span></div>
+      <div class="ws-item">
+        <span class="ws-num">1</span>
+        <div class="ws-box"><span class="wl">불편한 순간 · 누가 · 언제 · 지금은 어떻게 해결하나?</span><div class="wline">예: 시험 기간 인쇄소 대기 · 학생 · 시험 전날 아침 · 미리 가서 줄 서기</div><div class="wline"> </div></div>
+      </div>
+      <div class="ws-item">
+        <span class="ws-num">2</span>
+        <div class="ws-box"><span class="wl">불편한 순간 · 누가 · 언제 · 지금은 어떻게 해결하나?</span><div class="wline"> </div><div class="wline"> </div></div>
+      </div>
+      <div class="ws-item">
+        <span class="ws-num">3</span>
+        <div class="ws-box"><span class="wl">불편한 순간 · 누가 · 언제 · 지금은 어떻게 해결하나?</span><div class="wline"> </div><div class="wline"> </div></div>
+      </div>
+    </div>
+    <div class="card criteria">
+      <h3>3개 중 1개 고르는 기준</h3>
+      <div class="crit"><b>A</b><div><strong>고통이 큰가</strong>이미 돈·시간·우회법을 쓰고 있나요?</div></div>
+      <div class="crit"><b>B</b><div><strong>자주 겪나</strong>하루·주 단위로 반복되는가요?</div></div>
+      <div class="crit"><b>C</b><div><strong>내가 확인할 수 있나</strong>이번 주에 5명에게 물어볼 수 있는가요?</div></div>
+      <div class="crit"><b>D</b><div><strong>한 사람의 문제인가</strong>‘전체’가 아니라 이름 붙일 수 있는 부류인가요?</div></div>
+      <div class="ea" style="margin-top:auto"><b>고른 문제는?</b>　가장 아픈 하나에 동그라미 → 문제 정의 문장 공식에 넣어 한 줄로 적기</div>
+    </div>
+  </div>
+  <div class="banner blue">
+    <svg class="ic"><use href="#i-doc"/></svg>
+    <span>3분 실습: 세 칸을 채우고 가장 아픈 문제 하나에 동그라미. 옆 사람과 <b>30초 공유</b>해 보세요.</span>
+    <span class="bchip">다 못 써도 OK · 1개만 확실히</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “3분 드립니다. 이 시간은 조용히 메모하는 시간입니다. 다 적지 못해도 가장 답답했던 하나만 적으면 됩니다.”</p>
+    <p><b>진행 팁</b> 3분 후 두 명에게만 읽어보게 하기. “그 문제, 지금 어떻게 해결하고 계세요?”라고 한 번 더 물어 인터뷰 맛보기를 시키면 좋음.</p>
+    <p><b>시간</b> 약 4분 (실습 3분 포함)</p>
+  </aside>
+</section>
+
+<!-- ============================== 15 PART 2 표지 ============================== -->
+<section class="slide dark part" id="s15" data-title="PART 2 — 검증과 MVP">
+  <div class="part-bleed" data-bleed><div class="partnum">02</div></div>
+  <div class="part-body">
+    <div class="kicker">Part 02 · 검증과 MVP</div>
+    <h2 class="part-title">검증과 MVP<br><span>만들기 전에 먼저 팔아 보라</span></h2>
+    <p class="part-sub">허접한 완성품이 아니라 ‘가장 작은 학습 도구’를 만듭니다. 코드 없이도 진짜 반응을 확인할 수 있습니다.</p>
+    <div class="part-chips"><span>MVP의 오해와 진실</span><span>코드 없는 검증 4종</span><span>Build → Measure → Learn</span><span>가설과 성공 기준</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “2부는 짧고 강한 파트입니다. 결론은 하나 — 만들기 전에 먼저 팔아 보고, 배운 다음에 만듭니다.”</p>
+    <p><b>시간</b> 약 30초</p>
+  </aside>
+</section>
+
+<!-- ============================== 16 MVP 오해와 진실 ============================== -->
+<section class="slide" id="s16" data-title="MVP의 오해와 진실 — 허접한 완성품이 아니라 가장 작은 학습 도구">
+  <div class="shead">
+    <div class="kicker">Part 2 · MVP</div>
+    <h2 class="title">MVP는 ‘허접한 완성품’이 아니라 <span class="hl">가장 작은 학습 도구</span>입니다</h2>
+    <p class="lead">Minimum Viable Product — ‘최소’의 목적은 대충 만드는 것이 아니라, 가장 빨리 배우는 것입니다.</p>
+  </div>
+  <div class="myth-row">
+    <div class="card mycard myth">
+      <span class="mtag">오해 · MYTH</span>
+      <h3>“MVP = 대충 만든 반쪽짜리 완성품”</h3>
+      <p>기능을 반만 만들고 형편없이 내놓는 것? 아닙니다. 대충 만든 MVP는 고객도, 우리도 아무것도 배우지 못합니다.</p>
+      <ul class="mylist">
+        <li>기능 반만 만들면 고객은 왜 써야 하는지 모릅니다</li>
+        <li>다 만들고 나서야 ‘반응 없음’을 알게 됩니다</li>
+      </ul>
+      <div class="defbox">허접함이 목적이 아닙니다. <b>“이것만으로도 고객이 가치를 느끼는가”</b>를 확인하는 것이 목적입니다.</div>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="card mycard truth">
+      <span class="mtag">진실 · TRUTH</span>
+      <h3>“MVP = 가장 작은 학습 도구”</h3>
+      <p>고객에게 가치를 줄 수 있는 최소 형태로 만들어, 가장 빨리 진짜 반응을 배우는 것. — 에릭 리스 《린 스타트업》의 Minimum Viable Product</p>
+      <ul class="mylist">
+        <li>종이 프로토타입, 랜딩페이지, 3개 화면 데모도 MVP</li>
+        <li>목표는 제품이 아니라 다음 질문에 대한 답</li>
+      </ul>
+      <div class="defbox"><b>Minimum</b>(가장 작은) + <b>Viable</b>(쓸 수 있는) + <b>Product</b>(제품) → 핵심은 <b>Learning</b>(학습)을 최대화하는 것.</div>
+    </div>
+  </div>
+  <div class="q3">
+    <div class="qitem"><b>Q1</b> 이 기능이 없어도 고객이 쓸 수 있나?</div>
+    <div class="qitem"><b>Q2</b> 이번 실험에서 무엇을 배우나?</div>
+    <div class="qitem"><b>Q3</b> 성공·실패를 어떤 숫자로 판단하나?</div>
+  </div>
+  <div class="banner blue">
+    <svg class="ic"><use href="#i-bulb"/></svg>
+    <span>MVP의 목적은 ‘출시’가 아니라 <b>‘학습’</b>입니다. 배울 수 있다면 종이 프로토타입도 훌륭한 MVP입니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “MVP를 ‘반쪽짜리 제품’으로 오해하는 팀이 많습니다. 핵심은 최소로 만들되, 고객에게 가치를 주고 학습할 수 있어야 한다는 점입니다.”</p>
+    <p><b>진행 팁</b> Q1~Q3를 팀플 과제에 대입해 “이번 주에 뺄 수 있는 기능이 뭐예요?”라고 질문.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 17 코드 없는 MVP 4종 ============================== -->
+<section class="slide" id="s17" data-title="코드 없이 검증하는 MVP 4종">
+  <div class="shead">
+    <div class="kicker">Part 2 · 코드 없는 검증</div>
+    <h2 class="title">코드 없이 검증하는 <span class="hl">MVP 4종</span></h2>
+    <p class="lead">개발을 시작하기 전에, 이 네 가지 중 하나로 2주 안에 진짜 반응을 확인할 수 있습니다.</p>
+  </div>
+  <div class="mvp4">
+    <div class="m4">
+      <div class="m4top"><span class="m4no">1</span><h3>랜딩페이지 <small>SMOKE TEST · 스모크 테스트</small></h3></div>
+      <div class="m4row">
+        <span class="k">무엇</span><span>문제와 해결책을 한 장으로 소개하는 페이지</span>
+        <span class="k">어떻게</span><span>‘사전 신청’ 버튼으로 이메일·연락처 수집</span>
+        <span class="k">얻는 것</span><span>말이 아니라 <b>클릭</b>으로 나타난 진짜 수요</span>
+      </div>
+      <div class="m4ex">확인할 숫자: 방문자 대비 신청률, 문의 내용</div>
+    </div>
+    <div class="m4">
+      <div class="m4top"><span class="m4no">2</span><h3>컨시어지 <small>CONCIERGE</small></h3></div>
+      <div class="m4row">
+        <span class="k">무엇</span><span>앱 없이 <b>사람이 직접</b> 서비스를 해주기</span>
+        <span class="k">어떻게</span><span>주문을 받아 손으로 처리하고 기록</span>
+        <span class="k">얻는 것</span><span>고객이 실제로 돈을 내는지, 어떤 과정이 반복되는지</span>
+      </div>
+      <div class="m4ex">확인할 숫자: 첫 주문 건수, 다시 찾는 비율</div>
+    </div>
+    <div class="m4">
+      <div class="m4top"><span class="m4no">3</span><h3>오즈의 마법사 <small>WIZARD OF OZ</small></h3></div>
+      <div class="m4row">
+        <span class="k">무엇</span><span>앞에서는 자동처럼, 뒤에서는 <b>사람이 수작업</b></span>
+        <span class="k">어떻게</span><span>폼 제출 → 담당자가 처리 → 결과 발송</span>
+        <span class="k">얻는 것</span><span>자동화하기 전에 일의 흐름이 맞는지</span>
+      </div>
+      <div class="m4ex">자주 인용되는 예: 초기 잽포스(Zappos)가 매장에서 직접 사서 보낸 방식</div>
+    </div>
+    <div class="m4">
+      <div class="m4top"><span class="m4no">4</span><h3>노코드 프로토타입 <small>NO-CODE PROTOTYPE</small></h3></div>
+      <div class="m4row">
+        <span class="k">무엇</span><span>코드 없이 <b>화면과 흐름만</b> 만들기</span>
+        <span class="k">어떻게</span><span>노코드 도구·AI로 클릭 가능한 데모 제작</span>
+        <span class="k">얻는 것</span><span>사용 흐름과 이해도 검증</span>
+      </div>
+      <div class="m4ex">확인할 것: 3개 화면으로 가입 → 추천 → 피드백이 이해되나</div>
+    </div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-check"/></svg>
+    <span>4가지 공통점: <b>코드 0줄 · 2주 안에 · 진짜 사람에게</b> — 만든 사람이 아니라 고객이 반응하게 하세요.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “에어비앤비도 초기에는 직접 집을 돌며 사진을 찍고 설명을 써 주는 방식으로 시작했다고 알려져 있습니다. 도구보다 먼저 ‘진짜 반응’을 확인하는 방법이 MVP입니다.”</p>
+    <p><b>진행 팁</b> 팀별로 4종 중 ‘이번 주에 할 수 있는 하나’를 손 들어 고르게 하기. 4번(노코드)은 요즘 AI 도구로 가장 쉬운 선택.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 18 가설 검증 루프 ============================== -->
+<section class="slide" id="s18" data-title="가설 검증 루프 — Build → Measure → Learn">
+  <div class="shead">
+    <div class="kicker">Part 2 · 가설 검증 루프</div>
+    <h2 class="title">작게 만들고 → 측정하고 → 배우는 <span class="hl">루프</span>를 돕니다</h2>
+    <p class="lead">한 바퀴를 빨리 돌수록 성공 확률이 올라갑니다. 중요한 건 ‘기준을 미리 정하는 것’입니다.</p>
+  </div>
+  <div class="loop-row">
+    <div class="card loop-card">
+      <h3>Build · Measure · Learn</h3>
+      <div class="loop-svg">
+        <svg viewBox="0 0 460 360" role="img" aria-label="Build Measure Learn 루프">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7FB5F2"/></marker>
+          </defs>
+          <circle cx="230" cy="200" r="140" fill="none" stroke="#E3ECF7" stroke-width="2" stroke-dasharray="5 7"/>
+          <path d="M289 73 A140 140 0 0 1 369 212" fill="none" stroke="#7FB5F2" stroke-width="3" marker-end="url(#ah)"/>
+          <path d="M338 299 A140 140 0 0 1 137 299" fill="none" stroke="#7FB5F2" stroke-width="3" marker-end="url(#ah)"/>
+          <path d="M91 212 A140 140 0 0 1 171 73" fill="none" stroke="#7FB5F2" stroke-width="3" marker-end="url(#ah)"/>
+          <circle cx="230" cy="60" r="50" fill="#0057B8"/>
+          <text x="230" y="55" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Inter, Pretendard, sans-serif">BUILD</text>
+          <text x="230" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="#CFE6FF">만들기</text>
+          <circle cx="351" cy="270" r="50" fill="#2E86DE"/>
+          <text x="351" y="265" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Inter, Pretendard, sans-serif">MEASURE</text>
+          <text x="351" y="286" text-anchor="middle" font-size="13" font-weight="600" fill="#E3F0FF">측정</text>
+          <circle cx="109" cy="270" r="50" fill="#0E9F8E"/>
+          <text x="109" y="265" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Inter, Pretendard, sans-serif">LEARN</text>
+          <text x="109" y="286" text-anchor="middle" font-size="13" font-weight="600" fill="#D4F2EC">배우기</text>
+          <text x="230" y="195" text-anchor="middle" font-size="17" font-weight="800" fill="#0A2647">한 바퀴 =</text>
+          <text x="230" y="219" text-anchor="middle" font-size="15" font-weight="600" fill="#5C7A9B">1~2주</text>
+        </svg>
+      </div>
+    </div>
+    <div class="card hyp">
+      <h3>가설 카드 한 장으로 실험을 설계합니다</h3>
+      <div class="hline">우리는 <span class="fill">[누구]</span>가 <span class="fill">[무엇 때문에]</span> <span class="fill">[어떤 행동]</span>을 할 것이라고 믿는다.</div>
+      <div class="hline"><b>실험</b>　<span class="fill">[2주 안에 무엇을 하나]</span></div>
+      <div class="hline"><b>성공 기준</b>　<span class="fill">[숫자]</span> — 넘으면 GO, 못 넘으면 PIVOT / KILL</div>
+      <div class="hline"><b>측정 방법</b>　<span class="fill">[어디서 어떤 숫자를 보나]</span></div>
+      <div class="hyp-ex"><b>예시</b>자취 2년 차 대학생 10명 중 4명 이상이 주 1회 ‘한 끼 추천’ 링크를 다시 열면 GO. 실험은 2주간 랜딩페이지 방문 100명 중 사전 신청 15명.</div>
+    </div>
+  </div>
+  <div class="verdicts">
+    <div class="vd go"><b>GO · 계속</b>기준을 넘었다 — 다음 범위로 확장</div>
+    <div class="vd pv"><b>PIVOT · 방향 수정</b>배움은 얻었다 — 고객·문제·해결책 중 하나를 바꾼다</div>
+    <div class="vd kill"><b>KILL · 중단</b>문제 자체가 없다는 증거 — 더 빨리 접는다</div>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “실험은 성공·실패보다 ‘기준을 미리 정했는가’가 중요합니다. 숫자 없이 ‘반응이 좋았다’고 하면 배운 게 없습니다.”</p>
+    <p><b>진행 팁</b> 예시의 ‘10명 중 4명’, ‘100명 중 15명’은 숫자가 아니라 형식을 보여주는 예시임을 강조. 학생이 자기 숫자로 가설 카드를 한 줄 쓰게 하기.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 19 PART 3 표지 ============================== -->
+<section class="slide dark part" id="s19" data-title="PART 3 — 비즈니스모델링">
+  <div class="part-bleed" data-bleed><div class="partnum">03</div></div>
+  <div class="part-body">
+    <div class="kicker">Part 03 · 비즈니스모델링</div>
+    <h2 class="part-title">비즈니스모델링<br><span>아이디어가 돈이 되는 구조</span></h2>
+    <p class="part-sub">가치를 만들고(창출), 고객에게 닿게 하고(전달), 돈으로 남기는(포획) 구조를 1페이지로 설계합니다.</p>
+    <div class="part-chips"><span>가치 창출·전달·포획</span><span>린 캔버스 9블록</span><span>가치제안(UVP)</span><span>수익모델 7패턴</span><span>유닛 이코노믹스</span><span>BM 전환 사례</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “3부는 ‘아이디어가 돈이 되는 구조’입니다. 좋은 아이디어와 좋은 사업은 같은 말이 아닙니다.”</p>
+    <p><b>시간</b> 약 30초</p>
+  </aside>
+</section>
+
+<!-- ============================== 20 BM의 본질 ============================== -->
+<section class="slide" id="s20" data-title="비즈니스 모델의 본질 — 가치 창출 · 가치 전달 · 가치 포획">
+  <div class="shead">
+    <div class="kicker">Part 3 · 비즈니스 모델의 본질</div>
+    <h2 class="title">비즈니스 모델 = <span class="hl">가치 창출 · 가치 전달 · 가치 포획</span></h2>
+    <p class="lead">좋은 기술은 출발점일 뿐입니다. 세 가지 질문에 모두 답하는 구조가 ‘비즈니스 모델’입니다.</p>
+  </div>
+  <div class="bm3">
+    <div class="card bm-card c1">
+      <div class="bc-top"><span class="bc-ico"><svg class="ic"><use href="#i-bulb"/></svg></span><span class="bc-no">CREATE · 01</span></div>
+      <h3>가치 창출<small>VALUE CREATION</small></h3>
+      <p>무엇을, 누구에게, 왜 가치 있는가? — 고객의 문제를 해결하는 제품·서비스의 가치.</p>
+      <ul class="bmlist">
+        <li>고객의 어떤 문제를 푸나</li>
+        <li>왜 지금, 왜 우리인가</li>
+        <li>기능이 아니라 고객이 얻는 결과</li>
+      </ul>
+      <div class="bq">질문: 고객이 이걸 왜 원하나?</div>
+    </div>
+    <div class="bm-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="card bm-card c2">
+      <div class="bc-top"><span class="bc-ico"><svg class="ic"><use href="#i-flow"/></svg></span><span class="bc-no">DELIVER · 02</span></div>
+      <h3>가치 전달<small>VALUE DELIVERY</small></h3>
+      <p>어떻게 고객에게 닿고, 어떻게 받게 할 것인가? — 채널, 유통, 커뮤니티, 고객 경험.</p>
+      <ul class="bmlist">
+        <li>어떤 채널로 알리나</li>
+        <li>어떻게 첫 사용을 경험하게 하나</li>
+        <li>어떻게 다시 찾아오게 하나</li>
+      </ul>
+      <div class="bq">질문: 고객은 어디서 우리를 만나나?</div>
+    </div>
+    <div class="bm-arrow"><svg class="ic"><use href="#i-arrow"/></svg></div>
+    <div class="card bm-card c3">
+      <div class="bc-top"><span class="bc-ico"><svg class="ic"><use href="#i-coin"/></svg></span><span class="bc-no">CAPTURE · 03</span></div>
+      <h3>가치 포획<small>VALUE CAPTURE</small></h3>
+      <p>어떻게 돈을 받고, 원가를 빼고도 남기는가? — 수익원, 가격, 비용 구조.</p>
+      <ul class="bmlist">
+        <li>수익원: 누가, 얼마를 내나</li>
+        <li>가격: 어떻게 책정하나</li>
+        <li>비용: 무엇이, 얼마나 드나</li>
+      </ul>
+      <div class="bq">질문: 누가, 얼마를, 언제 내나?</div>
+    </div>
+  </div>
+  <div class="banner navy">
+    <svg class="ic"><use href="#i-wallet"/></svg>
+    <span>좋은 기술 ≠ 좋은 비즈니스 모델. 정말 좋은 커피 레시피(창출)라도 <b>손님에게 닿게 하고(전달)</b>, <b>원가를 빼고도 남는 구조(포획)</b>가 없으면 오래 못 갑니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “창출만 잘하는 팀이 많습니다. ‘이걸 사람들이 어떻게 알게 되지? 누가 돈을 내지?’ 두 질문에 답이 없으면 비즈니스 모델이 아닙니다.”</p>
+    <p><b>진행 팁</b> 카페를 예로 — 맛있는 커피(창출), 매장 위치·배달(전달), 가격·원가(포획)로 한 번 더 설명.</p>
+    <p><b>시간</b> 약 2분</p>
+  </aside>
+</section>
+
+<!-- ============================== 21 린 캔버스 ============================== -->
+<section class="slide" id="s21" data-title="린 캔버스(Lean Canvas) 9블록 한눈에 보기">
+  <div class="lc-head">
+    <div>
+      <div class="kicker">Part 3 · 린 캔버스</div>
+      <h2 class="title">린 캔버스(Lean Canvas) <span class="hl">9블록</span> 한눈에 보기</h2>
+      <p class="lead">애쉬 모리아(Ash Maurya)가 제안한 초기 창업자용 1페이지 캔버스. 원조 BMC에서 초기 팀에 덜 필요한 항목을 덜고 <b>문제·솔루션·경쟁우위</b>에 집중했습니다. 번호 ①~⑨는 다음 장의 작성 순서입니다.</p>
+    </div>
+    <div class="lc-legend">예시: 자취생 한 끼 서비스</div>
+  </div>
+  <div class="canvas">
+    <div class="cb p1 g1c1"><span class="cbn">1</span><h4>문제 <small>PROBLEM</small></h4><p>고객이 겪는 Top 3 문제</p><div class="cn">예: 시험 기간 저녁 해결 · 장보기·설거지 · 메뉴 결정 피로</div></div>
+    <div class="cb p1 g2c1"><h4>기존 대안 <small>EXISTING ALTERNATIVES</small></h4><p>지금 고객이 쓰는 것</p><div class="cn">편의점 삼각김밥 · 배달 · 라면</div></div>
+    <div class="cb p2 g1c2"><span class="cbn">4</span><h4>해결책 <small>SOLUTION</small></h4><p>문제별 최소 기능 3개</p><div class="cn">냉장고 재료 입력 → 10분 레시피 추천 → 장보기 목록</div></div>
+    <div class="cb p6 g2c2"><span class="cbn">8</span><h4>핵심 지표 <small>KEY METRICS</small></h4><p>이번 주에 볼 숫자</p><div class="cn">주간 재방문율 · 주 1회 이상 사용자</div></div>
+    <div class="cb p3 g1c3"><span class="cbn">3</span><h4>가치제안 <small>UNIQUE VALUE PROP.</small></h4><p>한 문장, 차별적인 혜택</p><div class="cn">“냉장고에 있는 재료로 오늘 저녁 10분 만에 끝”</div></div>
+    <div class="cb p3 g2c3"><h4>한 줄 콘셉트 <small>HIGH-LEVEL CONCEPT</small></h4><p>X를 위한 Y</p><div class="cn">자취생을 위한 냉장고 레시피</div></div>
+    <div class="cb p4 g1c4"><span class="cbn">9</span><h4>경쟁우위 <small>UNFAIR ADVANTAGE</small></h4><p>쉽게 베낄 수 없는 것</p><div class="cn">직접 검증한 레시피 데이터 · 캠퍼스 제휴</div></div>
+    <div class="cb p7 g2c4"><span class="cbn">5</span><h4>채널 <small>CHANNELS</small></h4><p>고객이 우리를 처음 만나는 경로</p><div class="cn">캠퍼스 커뮤니티 · 학과 단톡 · 오픈채팅</div></div>
+    <div class="cb p5 g1c5"><span class="cbn">2</span><h4>고객 세그먼트 <small>CUSTOMER SEGMENTS</small></h4><p>타깃 고객</p><div class="cn">자취 2년 차 대학생</div></div>
+    <div class="cb p5 g2c5"><h4>얼리어답터 <small>EARLY ADOPTERS</small></h4><p>처음 써 줄 사람</p><div class="cn">시험 기간 배달을 주 2회 이상 시키는 학생</div></div>
+    <div class="cb p8 g3a"><span class="cbn">7</span><h4>비용 구조 <small>COST STRUCTURE</small></h4><p>고정비 · 변동비의 큰 항목</p><div class="cn">개발·유지비 · 콘텐츠 제작 · 제휴 수수료</div></div>
+    <div class="cb p9 g3b"><span class="cbn">6</span><h4>수익원 <small>REVENUE STREAMS</small></h4><p>누가, 얼마를 내나</p><div class="cn">프리미엄 구독 월 2,900원 · 제휴 수수료</div></div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-doc"/></svg>
+    <span>한 장이면 충분합니다. 회의가 길어질 때는 <b>“그건 캔버스의 어느 칸에 적지?”</b>라고 물어보세요.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “블록 이름을 외우는 게 목적이 아닙니다. 각 칸이 ‘무엇을 묻는 칸인지’를 기억하세요. 번호는 다음 장 작성 순서와 같습니다.”</p>
+    <p><b>진행 팁</b> 각 칸의 예시는 모두 ‘자취생 한 끼 서비스’라는 하나의 가상 예시. 학생들이 자기 아이디어로 바꿔 읽게 하기.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 22 작성 순서 ============================== -->
+<section class="slide" id="s22" data-title="린 캔버스 작성 순서 — 9단계">
+  <div class="shead">
+    <div class="kicker">Part 3 · 작성 순서</div>
+    <h2 class="title">린 캔버스는 <span class="hl">문제 → 고객</span>에서 시작해 <span class="hl">경쟁우위</span>로 끝납니다</h2>
+    <p class="lead">왼쪽 위가 아니라 ①번부터 차례대로 채워야 사고가 흔들리지 않습니다.</p>
+  </div>
+  <div class="steps9">
+    <div class="stp"><span class="sn">1</span><div><h3>문제 <small>PROBLEM</small></h3><p>고객이 겪는 Top 3 문제 + 지금의 대안</p><div class="stex">예: 시험 기간 저녁 해결 · 장보기·설거지</div></div></div>
+    <div class="stp"><span class="sn">2</span><div><h3>고객 <small>CUSTOMER</small></h3><p>타깃 세그먼트와 얼리어답터</p><div class="stex">예: 자취 2년 차 대학생 · 배달 주 2회 이상</div></div></div>
+    <div class="stp"><span class="sn">3</span><div><h3>가치제안 <small>UVP</small></h3><p>왜 우리를 선택해야 하는지 한 문장</p><div class="stex">예: “냉장고 재료로 10분, 오늘 저녁 끝”</div></div></div>
+    <div class="stp g2"><span class="sn">4</span><div><h3>해결책 <small>SOLUTION</small></h3><p>문제별 최소 기능 3개</p><div class="stex">예: 재료 입력 → 레시피 추천 → 장보기 목록</div></div></div>
+    <div class="stp g2"><span class="sn">5</span><div><h3>채널 <small>CHANNELS</small></h3><p>고객이 우리를 만나는 경로와 닿는 방법</p><div class="stex">예: 캠퍼스 커뮤니티 · 학과 단톡</div></div></div>
+    <div class="stp g2"><span class="sn">6</span><div><h3>수익 <small>REVENUE</small></h3><p>누가, 무엇에, 얼마를 내나</p><div class="stex">예: 프리미엄 구독 월 2,900원</div></div></div>
+    <div class="stp g3"><span class="sn">7</span><div><h3>비용 <small>COST</small></h3><p>고정비·변동비의 큰 항목</p><div class="stex">예: 개발·유지비 · 콘텐츠 제작</div></div></div>
+    <div class="stp g3"><span class="sn">8</span><div><h3>핵심지표 <small>METRICS</small></h3><p>이번 주에 볼 숫자 3개</p><div class="stex">예: 주간 재방문율 · 주 1회 사용자</div></div></div>
+    <div class="stp g3"><span class="sn">9</span><div><h3>경쟁우위 <small>ADVANTAGE</small></h3><p>쉽게 베낄 수 없는 것</p><div class="stex">예: 직접 검증한 레시피 데이터</div></div></div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-check"/></svg>
+    <span>완벽하게 채우지 말고 <b>5분 안에 팀별 초안</b>을 먼저. 모르는 칸은 ‘가설’이라고 표시해 두면 됩니다.</span>
+    <span class="bchip">순서가 곧 사고의 순서</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “9번 경쟁우위가 마지막인 이유가 있습니다. 앞의 8칸을 채우고 나서야 ‘우리가 쉽게 못 베낄 것이 무엇인지’ 보입니다.”</p>
+    <p><b>진행 팁</b> 시간이 되면 슬라이드 21의 예시를 1번 문제부터 순서대로 짚어가며 말로 설명해 보기.</p>
+    <p><b>시간</b> 약 2분</p>
+  </aside>
+</section>
+
+<!-- ============================== 23 UVP ============================== -->
+<section class="slide" id="s23" data-title="가치제안(UVP) 설계 — 선택해야 하는 단 한 문장">
+  <div class="shead">
+    <div class="kicker">Part 3 · 가치제안 (UVP)</div>
+    <h2 class="title">경쟁사 대신 <span class="hl">우리를 선택해야 하는 단 한 문장</span></h2>
+    <p class="lead">Unique Value Proposition — 고객이 친구에게 우리 서비스를 소개할 때 쓰는 그 문장입니다.</p>
+  </div>
+  <div class="uvp-row">
+    <div class="card uvp-tpl">
+      <h3>가치제안 문장 템플릿</h3>
+      <div class="tpl">우리는 <span class="slot a">[누구]</span>를 위한 <span class="slot b">[제품·서비스]</span>입니다. 그들은 <span class="slot c">[문제]</span>를 겪고 있습니다. 우리는 <span class="slot d">[핵심 혜택]</span>을 제공합니다. <span class="slot a">[기존 대안]</span>과 달리, 우리는 <span class="slot b">[차별점]</span>입니다.</div>
+      <div class="uvtips">
+        <div><b>구체적으로</b> ‘대학생’보다 ‘자취 2년 차 대학생’처럼 좁힙니다.</div>
+        <div><b>비교 대상을 꼭</b> “~과 달리”가 있어야 차별점이 보입니다.</div>
+        <div><b>혜택은 결과로</b> 기능이 아니라 고객이 얻는 변화를 씁니다.</div>
+      </div>
+      <div class="uvex"><b>예시 — 자취 대학생 한 끼 서비스</b>바쁜 자취 대학생을 위한 한 끼 추천 서비스입니다. 그들은 시험 기간 저녁을 대충 먹는 문제를 겪고 있습니다. 우리는 냉장고에 있는 재료로 10분 안에 만들 수 있는 메뉴를 골라줍니다. 배달 앱과 달리, 장보기 없이 오늘 있는 재료로 해결합니다.</div>
+    </div>
+    <div class="card uvp-side">
+      <h3>좋은 UVP인지 스스로 점검</h3>
+      <div class="test"><b>1</b><div><strong>고객이 알아듣는 말인가</strong>설명 없이 한 번에 이해되나요?</div></div>
+      <div class="test"><b>2</b><div><strong>대안과 차이가 보이나</strong>다른 선택지 대신 우리를 고를 이유가 있나요?</div></div>
+      <div class="test"><b>3</b><div><strong>한 문장으로 말할 수 있나</strong>길게 설명해야 한다면 아직 아닙니다.</div></div>
+      <div class="badv"><b>나쁜 예 — “누구나 쉽게, 편리하게, 빠르게”</b>형용사 나열은 UVP가 아닙니다. 누구에게, 무엇이, 왜 다른지가 빠졌습니다.</div>
+    </div>
+  </div>
+  <div class="banner blue">
+    <svg class="ic"><use href="#i-spark"/></svg>
+    <span>UVP는 예쁜 문장이 아니라, <b>고객이 친구에게 우리 제품을 한 문장으로 소개할 수 있게</b> 만드는 일입니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “가치제안은 ‘우리가 뭐가 좋은지’가 아니라 ‘고객이 우리를 왜 골라야 하는지’입니다.”</p>
+    <p><b>진행 팁</b> 템플릿 빈칸을 즉석에서 한 팀의 아이디어로 함께 채워보기. “배달 앱과 달리”처럼 비교 대상을 꼭 넣게 할 것.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 24 수익모델 7패턴 ============================== -->
+<section class="slide" id="s24" data-title="수익 모델(BM) 7가지 대표 패턴">
+  <div class="shead">
+    <div class="kicker">Part 3 · 수익 모델</div>
+    <h2 class="title">수익 모델, <span class="hl">7가지 대표 패턴</span></h2>
+    <p class="lead">“어떻게 돈을 버나?”에 대한 가장 흔한 답들. 대학생 서비스에 대입해 언제 잘 맞는지까지 함께 봅니다.</p>
+  </div>
+  <div class="rev-grid">
+    <div class="rv"><div class="rv-top"><h3>구독 <small>SUBSCRIPTION</small></h3><span class="rvi">01</span></div><p>매달 일정 금액을 내고 계속 쓰는 모델</p><div class="rvex">예: 전공 노트·템플릿 월 구독</div><div class="rvfit">반복해서 쓰는 가치일 때</div></div>
+    <div class="rv"><div class="rv-top"><h3>수수료 <small>MARKETPLACE</small></h3><span class="rvi">02</span></div><p>거래가 일어날 때 중개 수수료를 받음</p><div class="rvex">예: 교내 중고 교재·과외 매칭</div><div class="rvfit">공급자·수요자가 양쪽에 있을 때</div></div>
+    <div class="rv"><div class="rv-top"><h3>프리미엄 <small>FREEMIUM</small></h3><span class="rvi">03</span></div><p>기본은 무료, 고급 기능은 유료</p><div class="rvex">예: 무료 팀플 보드 + 유료 리포트</div><div class="rvfit">무료 사용자가 많이 모일 때</div></div>
+    <div class="rv"><div class="rv-top"><h3>건당 판매 <small>TRANSACTION</small></h3><span class="rvi">04</span></div><p>쓸 때마다, 또는 건마다 결제</p><div class="rvex">예: 1회 인쇄·대행 서비스</div><div class="rvfit">한 번 쓰고 자주 쓰지 않을 때</div></div>
+    <div class="rv"><div class="rv-top"><h3>B2B SaaS <small>B2B SAAS</small></h3><span class="rvi">05</span></div><p>기업·기관이 월 사용료를 냄</p><div class="rvex">예: 학과·동아리 관리 도구를 대학에 판매</div><div class="rvfit">구매자가 기관이고 단위가 클 때</div></div>
+    <div class="rv"><div class="rv-top"><h3>광고 <small>ADVERTISING</small></h3><span class="rvi">06</span></div><p>사용자는 무료, 광고주가 비용을 냄</p><div class="rvex">예: 캠퍼스 생활 정보 앱의 제휴·배너</div><div class="rvfit">사용자 수가 충분히 많을 때 (초기엔 어려움)</div></div>
+    <div class="rv"><div class="rv-top"><h3>라이선스 <small>LICENSE</small></h3><span class="rvi">07</span></div><p>기술·콘텐츠 사용 권한을 판매</p><div class="rvex">예: 학습 콘텐츠를 다른 대학·학원에 제공</div><div class="rvfit">만든 자산을 복제해 팔 수 있을 때</div></div>
+    <div class="rv tip"><h3>고르는 팁</h3><p>하나만 고르세요. 초기에는 ‘고객이 실제로 돈을 내는가’를 가장 빨리 확인할 수 있는 모델부터.</p></div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-coin"/></svg>
+    <span>정답은 없습니다. <b>하나를 고르고, 고객이 실제로 돈을 내는지 검증</b>하는 것이 먼저입니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “7개를 다 욕심내지 마세요. 처음에는 하나로 검증합니다. 광고는 사용자가 많아야 하므로 초기 대학생 팀에게는 특히 어렵습니다.”</p>
+    <p><b>진행 팁</b> 학생들에게 “여러분이 쓰는 서비스는 이 중 뭘로 돈을 버나요?”를 물어보고, 예시로 카카오톡·유튜브·밀리의 서재 등을 짚기.</p>
+    <p><b>시간</b> 약 4분</p>
+  </aside>
+</section>
+
+<!-- ============================== 25 유닛 이코노믹스 ============================== -->
+<section class="slide" id="s25" data-title="유닛 이코노믹스 기초 — LTV &gt; 3 × CAC">
+  <div class="shead">
+    <div class="kicker">Part 3 · 유닛 이코노믹스</div>
+    <h2 class="title">한 명의 고객이 <span class="hl">돈이 되는가</span> — LTV &gt; 3 × CAC</h2>
+    <p class="lead">아이디어가 좋아도, 고객 한 명을 데려오는 데 쓰는 돈보다 그 고객이 남기는 이익이 커야 사업이 됩니다.</p>
+  </div>
+  <div class="ue">
+    <div class="card ue-left">
+      <div class="formula"><small>UNIT ECONOMICS · 핵심 공식</small>LTV <span class="gt">&gt;</span> 3 × CAC</div>
+      <div class="def"><b>LTV · 고객 생애 가치</b>한 고객이 남기는 평생 이익 <em>매출 × 이용 기간 × 마진율</em></div>
+      <div class="def"><b>CAC · 고객 획득 비용</b>한 고객을 데려오는 데 쓴 비용 <em>마케팅·프로모션·인건비 ÷ 신규 고객 수</em></div>
+      <div class="def"><b>왜 3배?</b>고정비·재투자·환불 여력을 남기려면 LTV가 CAC의 3배 이상이어야 안전하다고 보는, 실무에서 자주 쓰는 기준입니다.</div>
+    </div>
+    <div class="card ue-right">
+      <h3>예시 계산 — 카페 정기구독 <span class="exlab">가정 예시</span></h3>
+      <div class="calc">
+        <div class="cl"><span>월 구독료</span><b>20,000원</b></div>
+        <div class="cl"><span>평균 유지 기간</span><b>6개월</b></div>
+        <div class="cl"><span>마진율</span><b>50%</b></div>
+        <div class="cl"><span>→ LTV = 20,000 × 6 × 0.5</span><b>60,000원</b></div>
+        <div class="cl"><span>광고비 30만 원 → 신규 구독자 10명 → CAC</span><b>30,000원</b></div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span class="bl">LTV</span><div class="bar-track"><div class="bar-fill ltv">60,000원</div></div></div>
+        <div class="bar-row"><span class="bl">3 × CAC</span><div class="bar-track"><div class="bar-fill cac">90,000원</div></div></div>
+      </div>
+      <div class="ue-verdict"><b>판정</b>　3 × CAC(90,000원) &gt; LTV(60,000원) — 한 명을 데려올 때마다 <b>30,000원 적자 구조</b></div>
+      <div class="ue-fix"><b>해법</b>　유지 기간이 12개월로 늘면 LTV 120,000원 &gt; 90,000원으로 흑자 전환. 또는 CAC를 낮추기.</div>
+    </div>
+  </div>
+  <div class="banner tint">
+    <svg class="ic"><use href="#i-wallet"/></svg>
+    <span>숫자는 가정이지만 <b>계산 방식은 실제</b>입니다. 구독·커피숍·앱 모두 같은 공식으로 점검합니다.</span>
+    <span class="bchip">가정 예시로 계산</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “이 계산은 반드시 가정 예시입니다. 다만 ‘LTV가 3×CAC보다 큰가’라는 질문은 실제 창업에서 계속 따라다닙니다.”</p>
+    <p><b>진행 팁</b> 계산을 멈추고 학생에게 “유지 기간이 12개월이면 어떻게 되나요?”를 물어 직접 계산하게 하기. 정답은 LTV 120,000원 → 흑자.</p>
+    <p><b>시간</b> 약 4분</p>
+  </aside>
+</section>
+
+<!-- ============================== 26 BM 전환 사례 ============================== -->
+<section class="slide" id="s26" data-title="실제 사례로 보는 BM 전환 — 같은 기술, 다른 BM">
+  <div class="shead">
+    <div class="kicker">Part 3 · BM 전환 사례</div>
+    <h2 class="title">같은 기술, <span class="hl">다른 BM</span> — 실제 사례로 보는 전환</h2>
+    <p class="lead">기술은 그대로인데 ‘어디서 어떻게 돈을 버는가’를 바꿔 성장한 서비스들. 모든 수치는 공개된 일반적 설명을 요약했습니다.</p>
+  </div>
+  <div class="cases">
+    <div class="cs">
+      <div class="cs-top"><span class="logo">A</span><h3>에어비앤비</h3></div>
+      <span class="bmtag">수수료 · 공유 플랫폼</span>
+      <div class="shift">
+        <div class="sh"><b>시작</b>자산 없이 남의 집·방을 숙박 상품으로 연결</div>
+        <div class="sh"><b>수익 구조</b>호스트·게스트 매칭 후 거래 수수료</div>
+      </div>
+      <div class="take">배운 점: 자산을 소유하지 않고 ‘연결’로 돈을 버는 구조</div>
+    </div>
+    <div class="cs">
+      <div class="cs-top"><span class="logo">당</span><h3>당근</h3></div>
+      <span class="bmtag">커뮤니티 + 광고</span>
+      <div class="shift">
+        <div class="sh"><b>시작</b>동네 기반 중고거래 커뮤니티로 확산</div>
+        <div class="sh"><b>수익 구조</b>지역 비즈니스 광고·프로필 등으로 확장</div>
+      </div>
+      <div class="take">배운 점: 거래 자체보다 ‘동네 사용자’가 자산</div>
+    </div>
+    <div class="cs">
+      <div class="cs-top"><span class="logo">T</span><h3>토스</h3></div>
+      <span class="bmtag">무료 → 금융 수수료</span>
+      <div class="shift">
+        <div class="sh"><b>시작</b>무료 송금으로 사용자 기반을 확보</div>
+        <div class="sh"><b>수익 구조</b>금융상품 연결·수수료·광고로 수익화</div>
+      </div>
+      <div class="take">배운 점: 초기에는 무료, 나중에 수익화 지점 설계</div>
+    </div>
+    <div class="cs">
+      <div class="cs-top"><span class="logo">N</span><h3>넷플릭스</h3></div>
+      <span class="bmtag">구독</span>
+      <div class="shift">
+        <div class="sh"><b>시작</b>우편 DVD 대여 구독 모델</div>
+        <div class="sh"><b>전환</b>스트리밍 구독으로 전달 방식 전환</div>
+      </div>
+      <div class="take">배운 점: 같은 구독 모델도 전달 방식이 바뀌면 시장이 바뀐다</div>
+    </div>
+  </div>
+  <div class="banner navy">
+    <svg class="ic"><use href="#i-loop"/></svg>
+    <span>핵심 질문: 기술은 그대로인데, <b>우리는 어디서 어떻게 돈을 버는가?</b> — BM은 한 번 정하고 끝나지 않습니다.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “네 사례 모두 ‘기술’ 자체보다 수익 구조와 전달 방식이 사업을 키운 경우입니다.”</p>
+    <p><b>진행 팁</b> 사례 설명은 각 15초씩만. 학생들에게 “이 중 어떤 모델이 여러분 아이디어에 가장 가까운가요?”라고 손 들어 고르게 하기.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 27 PART 4 표지 ============================== -->
+<section class="slide dark part" id="s27" data-title="PART 4 — AI 시대 대학생 창업 &amp; 실행 로드맵">
+  <div class="part-bleed" data-bleed><div class="partnum">04</div></div>
+  <div class="part-body">
+    <div class="kicker">Part 04 · AI 시대 실행 &amp; 실습</div>
+    <h2 class="part-title">AI 시대 대학생 창업<br><span>&amp; 실행 로드맵</span></h2>
+    <p class="part-sub">2026년, 1인·소수 팀이 가능한 이유를 살펴보고 오늘부터 4주 안에 첫 고객 10명을 만나는 실행 계획을 세웁니다.</p>
+    <div class="part-chips"><span>1인·소수 팀의 AI 활용</span><span>워크시트 ②</span><span>30일 실행 체크리스트</span><span>Q&amp;A</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “마지막 파트는 오늘 배운 것을 ‘이번 주 행동’으로 바꾸는 시간입니다.”</p>
+    <p><b>시간</b> 약 30초</p>
+  </aside>
+</section>
+
+<!-- ============================== 28 AI 시대 1인·소수팀 ============================== -->
+<section class="slide" id="s28" data-title="2026년, 1인·소수 팀이 가능한 이유">
+  <div class="shead">
+    <div class="kicker">Part 4 · AI 시대</div>
+    <h2 class="title">2026년, <span class="hl">1인·소수 팀</span>이 가능한 이유</h2>
+    <p class="lead">AI로 기획·개발·마케팅의 초기 비용이 크게 줄었습니다. 병목이 ‘만드는 일’에서 ‘고객을 만나는 일’로 옮겨갔습니다.</p>
+  </div>
+  <div class="flowline">
+    <span class="fl-chip">아이디어</span><svg class="ic"><use href="#i-arrow"/></svg>
+    <span class="fl-chip ai">AI로 초안 · 프로토타입</span><svg class="ic"><use href="#i-arrow"/></svg>
+    <span class="fl-chip human">고객에게 물어보기</span><svg class="ic"><use href="#i-arrow"/></svg>
+    <span class="fl-chip human">배움 → 수정</span>
+    <span class="fl-note">줄어든 구간: 아이디어 → 프로토타입</span>
+  </div>
+  <div class="ai-row">
+    <div class="card ai">
+      <div class="ai-top"><span class="ai-ico"><svg class="ic"><use href="#i-doc"/></svg></span><h3>기획 <small>PLANNING</small></h3></div>
+      <div class="ba">
+        <div class="before"><b>예전에는</b>시장조사·인터뷰 정리·사업계획서 초안에 며칠</div>
+        <div class="after"><b>지금은</b>AI로 리서치 요약·질문지·가설 정리를 빠르게</div>
+      </div>
+      <div class="aiuse"><b>활용 예</b>인터뷰 질문지 · 경쟁 서비스 요약 · 사업계획 초안</div>
+      <div class="speed">반나절 작업 → 30분 안에 초안</div>
+    </div>
+    <div class="card ai">
+      <div class="ai-top"><span class="ai-ico"><svg class="ic"><use href="#i-spark"/></svg></span><h3>개발 <small>DEVELOPMENT</small></h3></div>
+      <div class="ba">
+        <div class="before"><b>예전에는</b>외주 개발은 오래 걸리고 비용 부담도 큼</div>
+        <div class="after"><b>지금은</b>노코드·AI 코딩으로 랜딩페이지·프로토타입을 며칠 만에</div>
+      </div>
+      <div class="aiuse"><b>활용 예</b>랜딩페이지 · 3화면 데모 · 간단한 자동화</div>
+      <div class="speed">몇 달 → 며칠 · 랜딩페이지는 하루</div>
+    </div>
+    <div class="card ai">
+      <div class="ai-top"><span class="ai-ico"><svg class="ic"><use href="#i-chart"/></svg></span><h3>마케팅 <small>MARKETING</small></h3></div>
+      <div class="ba">
+        <div class="before"><b>예전에는</b>광고 대행·디자이너 없이는 시작이 어려움</div>
+        <div class="after"><b>지금은</b>카피·이미지·콘텐츠·랜딩 A/B안을 직접 빠르게</div>
+      </div>
+      <div class="aiuse"><b>활용 예</b>광고 카피 A/B · SNS 콘텐츠 · 랜딩 문구</div>
+      <div class="speed">소수 팀도 여러 시안을 직접 실험</div>
+    </div>
+  </div>
+  <div class="banner navy">
+    <svg class="ic"><use href="#i-rocket"/></svg>
+    <span>검증 속도 10배: 아이디어 → 프로토타입은 주말 한 번이면 충분. <b>단, 고객이 돈을 내는지는 여전히 사람에게 물어야 합니다.</b></span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “AI는 초안을 빠르게 만들어 주지만, 고객의 지갑은 AI가 열지 않습니다. 속도가 빨라진 만큼 인터뷰와 실험이 더 중요해졌습니다.”</p>
+    <p><b>진행 팁</b> 표의 시간 수치는 일반적인 흐름을 보여주는 예시. “여러분은 AI로 무엇을 가장 먼저 만들어 보시겠어요?” 질문.</p>
+    <p><b>시간</b> 약 3분</p>
+  </aside>
+</section>
+
+<!-- ============================== 29 워크시트 ② & 30일 ============================== -->
+<section class="slide" id="s29" data-title="미니 워크시트 ② &amp; 30일 실행 체크리스트">
+  <div class="shead">
+    <div class="kicker">Part 4 · 실행</div>
+    <h2 class="title">미니 워크시트 ② &amp; <span class="hl">30일 실행 체크리스트</span></h2>
+    <p class="lead">오늘부터 4주 안에 첫 고객 10명을 만나는 가장 단순한 계획입니다.</p>
+  </div>
+  <div class="ws2-row">
+    <div class="card ws">
+      <div class="ws-head"><h3>워크시트 ② · 오늘 정할 것 3가지</h3></div>
+      <div class="ws-item">
+        <span class="ws-num">1</span>
+        <div class="ws-box"><span class="wl">문제 문장 한 줄 — 누구 · 어떤 상황 · 무엇 때문에 · 얼마나</span><div class="wline"> </div></div>
+      </div>
+      <div class="ws-item">
+        <span class="ws-num">2</span>
+        <div class="ws-box"><span class="wl">이번 주 실험 하나 — 실험 방법 + 성공 기준 숫자</span><div class="wline"> </div></div>
+      </div>
+      <div class="ws-item">
+        <span class="ws-num">3</span>
+        <div class="ws-box"><span class="wl">첫 고객 후보 5명 — 이름을 적을 수 있는 실제 사람</span><div class="wline"> </div></div>
+      </div>
+    </div>
+    <div class="card plan4">
+      <h3>30일 실행 체크리스트</h3>
+      <div class="wk"><span class="wn"><small>WEEK</small>1주</span><span class="wkt"><b>문제 확정 &amp; 고객 5명 인터뷰</b><span>문제 정의 문장을 들고, 좋은 질문 3개로 5명을 만난다</span></span></div>
+      <div class="wk"><span class="wn"><small>WEEK</small>2주</span><span class="wkt"><b>가설 카드 &amp; 랜딩페이지</b><span>실험 방법과 성공 기준 숫자를 정하고 페이지 공개</span></span></div>
+      <div class="wk"><span class="wn"><small>WEEK</small>3주</span><span class="wkt"><b>노코드·AI로 MVP 제작</b><span>핵심 기능 하나만. 인터뷰에서 배운 것을 반영</span></span></div>
+      <div class="wk"><span class="wn"><small>WEEK</small>4주</span><span class="wkt"><b>첫 고객 10명 만나기</b><span>피드백을 정리하고 GO · PIVOT · KILL 결정</span></span></div>
+    </div>
+  </div>
+  <div class="banner blue">
+    <svg class="ic"><use href="#i-rocket"/></svg>
+    <span>30일 뒤 남는 것: 매출이 아니어도 <b>‘고객이 원하는지’에 대한 확실한 답</b>. 거창한 계획보다 이번 주 한 명.</span>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “오늘 강의가 끝나면 세 줄만 적어가세요. 문제 문장, 이번 주 실험, 만날 사람 5명.”</p>
+    <p><b>진행 팁</b> 1분 정도 마지막 메모 시간을 주고, 워크시트 사진을 찍어가게 안내.</p>
+    <p><b>시간</b> 약 4분</p>
+  </aside>
+</section>
+
+<!-- ============================== 30 마무리 & Q&A ============================== -->
+<section class="slide dark end" id="s30" data-title="마무리 &amp; Q&amp;A">
+  <div class="end-bleed" data-bleed><div class="end-orbit"></div></div>
+  <div class="kicker">Thank you · Q&amp;A</div>
+  <h2 class="end-quote">거창한 계획보다,<br>이번 주에 <span>고객 한 명</span>과 대화해 보세요.</h2>
+  <p class="end-sub">창업은 완벽한 아이디어가 아니라, 고객과의 대화에서 시작됩니다.</p>
+  <div class="end-chips"><span>오늘 워크시트 사진 찍어가기</span><span>이번 주 인터뷰 1명</span><span>궁금한 것은 지금 질문하기</span></div>
+  <div class="end-meta">
+    <div class="qa">Q&amp;A</div>
+    <div><b>KAIST 창업원 최명재 교수</b><span>가톨릭대학교 창업특강 · 2026.12.23(수) 15:00 · 김수환관 2층 269호</span></div>
+  </div>
+  <aside class="notes">
+    <p><b>멘트</b> “오늘 내용 중 딱 하나만 가져가라고 하면 — 거창한 계획보다 이번 주에 고객 한 명과 대화해 보는 것입니다.”</p>
+    <p><b>진행 팁</b> 질문이 없으면 먼저 “가장 기억에 남는 프레임워크가 무엇인가요?”라고 물어 분위기를 열기. PDF 저장 안내: <b>Ctrl/Cmd + P</b> → 페이지당 1장(16:9)으로 저장.</p>
+    <p><b>시간</b> 약 5분 + Q&amp;A</p>
+  </aside>
+</section>
+
+</div><!-- /#stage -->
+</div><!-- /#viewport -->
+
+<div id="notesPanel"><h4>SPEAKER NOTES</h4><div id="notesBody"></div></div>
+
+<div id="overview">
+  <div class="ov-head">
+    <h2>전체 목차 <span>· 30 Slides</span></h2>
+    <div class="ov-hint">클릭하여 이동 · <b>G</b> / <b>Esc</b> 닫기</div>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<div id="bottombar">
+  <div class="ui-group">
+    <button class="ubtn" id="btnOverview" title="전체 목차"><kbd>G</kbd> 목차</button>
+    <button class="ubtn" id="btnNotes" title="발표자 노트"><kbd>N</kbd> 노트</button>
+    <button class="ubtn" id="btnFull" title="전체화면"><kbd>F</kbd> 전체화면</button>
+  </div>
+  <div class="ui-group">
+    <div id="counter">01 <span>/ 30</span></div>
+  </div>
+</div>
+<button class="sarrow" id="prevBtn" aria-label="이전 슬라이드">‹</button>
+<button class="sarrow" id="nextBtn" aria-label="다음 슬라이드">›</button>
+
+<script>
+(function(){
+  'use strict';
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#stage > .slide'));
+  var total = slides.length;
+  var cur = 0;
+  var pfill = document.getElementById('pfill');
+  var counter = document.getElementById('counter');
+  var notesPanel = document.getElementById('notesPanel');
+  var notesBody = document.getElementById('notesBody');
+  var overview = document.getElementById('overview');
+  var ovGrid = document.getElementById('ovGrid');
+  var btnNotes = document.getElementById('btnNotes');
+  var built = false;
+
+  /* ---- folio (print-friendly page marks) ---- */
+  slides.forEach(function(s, i){
+    if (i === 0 || i === total - 1) return; /* cover & closing have their own footer */
+    var f = document.createElement('div');
+    f.className = 'folio';
+    f.innerHTML = '<span>아이디어 발굴 &amp; 비즈니스모델링 · 가톨릭대학교 창업특강</span><span>' + String(i+1).padStart(2,'0') + ' / ' + total + '</span>';
+    s.appendChild(f);
+  });
+
+  /* ---- fit stage to viewport ---- */
+  function fit(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s = Math.min(vw/1280, vh/720);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  /* ---- auto-hide UI chrome after idle so it never covers the slide ---- */
+  var idleT = null;
+  function wake(){
+    document.body.classList.remove('ui-hidden');
+    if (idleT) clearTimeout(idleT);
+    idleT = setTimeout(function(){
+      if (!overview.classList.contains('open') && !document.body.classList.contains('show-notes')) document.body.classList.add('ui-hidden');
+    }, 2800);
+  }
+  ['mousemove','mousedown','touchstart','keydown'].forEach(function(ev){ document.addEventListener(ev, wake, {passive:true}); });
+  wake();
+
+  /* ---- navigation ---- */
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function go(n, silent){
+    n = Math.max(0, Math.min(total-1, n));
+    cur = n;
+    if (typeof wake === 'function') wake();
+    slides.forEach(function(s, i){ s.classList.toggle('active', i === n); });
+    pfill.style.width = ((n+1)/total*100) + '%';
+    counter.innerHTML = pad(n+1) + ' <span>/ ' + total + '</span>';
+    renderNotes();
+    syncOverview();
+  }
+  function next(){ if (cur < total-1) go(cur+1); }
+  function prev(){ if (cur > 0) go(cur-1); }
+
+  /* ---- speaker notes panel ---- */
+  function renderNotes(){
+    var act = slides[cur];
+    var n = act ? act.querySelector('.notes') : null;
+    notesBody.innerHTML = n ? n.innerHTML : '<p>노트가 없습니다.</p>';
+  }
+  function toggleNotes(){
+    document.body.classList.toggle('show-notes');
+    btnNotes.classList.toggle('on', document.body.classList.contains('show-notes'));
+    if (document.body.classList.contains('show-notes')) renderNotes();
+    document.body.classList.remove('ui-hidden');
+  }
+
+  /* ---- overview ---- */
+  function buildOverview(){
+    if (built) return;
+    slides.forEach(function(s, i){
+      var item = document.createElement('button');
+      item.className = 'ov-item';
+      item.type = 'button';
+      var title = s.getAttribute('data-title') || '';
+      var thumb = document.createElement('div');
+      thumb.className = 'ov-thumb';
+      var inner = document.createElement('div');
+      inner.className = 'ov-thumb-in';
+      var clone = s.cloneNode(true);
+      clone.classList.remove('active');
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); });
+      inner.appendChild(clone);
+      thumb.appendChild(inner);
+      var cap = document.createElement('div');
+      cap.className = 'ov-cap';
+      cap.innerHTML = '<b>' + pad(i+1) + '</b>' + title;
+      item.appendChild(thumb);
+      item.appendChild(cap);
+      item.addEventListener('click', function(){ closeOverview(); go(i); });
+      ovGrid.appendChild(item);
+    });
+    scaleThumbs();
+    built = true;
+  }
+  function scaleThumbs(){
+    var thumbs = ovGrid.querySelectorAll('.ov-thumb');
+    thumbs.forEach(function(t){
+      var w = t.clientWidth || 200;
+      var inner = t.querySelector('.ov-thumb-in');
+      if (inner) inner.style.transform = 'scale(' + (w/1280) + ')';
+    });
+  }
+  function syncOverview(){
+    if (!built) return;
+    var items = ovGrid.children;
+    for (var i=0; i<items.length; i++) items[i].classList.toggle('current', i === cur);
+  }
+  function openOverview(){
+    buildOverview();
+    document.body.classList.remove('ui-hidden');
+    overview.classList.add('open');
+    scaleThumbs();
+    syncOverview();
+    var c = ovGrid.children[cur];
+    if (c && c.scrollIntoView) c.scrollIntoView({block:'nearest'});
+  }
+  function closeOverview(){ overview.classList.remove('open'); }
+  function toggleOverview(){
+    if (overview.classList.contains('open')) closeOverview(); else openOverview();
+  }
+
+  /* ---- fullscreen ---- */
+  function toggleFullscreen(){
+    if (!document.fullscreenElement){
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    }
+  }
+
+  /* ---- keyboard ---- */
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k === 'Escape'){ closeOverview(); return; }
+    if (k === 'g' || k === 'G'){ e.preventDefault(); toggleOverview(); return; }
+    if (overview.classList.contains('open')) return;
+    if (k === 'n' || k === 'N'){ e.preventDefault(); toggleNotes(); return; }
+    if (k === 'f' || k === 'F'){ e.preventDefault(); toggleFullscreen(); return; }
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'ArrowDown'){ e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp'){ e.preventDefault(); prev(); }
+    else if (k === 'Home'){ e.preventDefault(); go(0); }
+    else if (k === 'End'){ e.preventDefault(); go(total-1); }
+  });
+
+  /* ---- buttons ---- */
+  document.getElementById('btnOverview').addEventListener('click', toggleOverview);
+  btnNotes.addEventListener('click', toggleNotes);
+  document.getElementById('btnFull').addEventListener('click', toggleFullscreen);
+  document.getElementById('prevBtn').addEventListener('click', prev);
+  document.getElementById('nextBtn').addEventListener('click', next);
+
+  /* ---- touch swipe ---- */
+  var tx = 0, ty = 0, ts = false;
+  var vp = document.getElementById('viewport');
+  vp.addEventListener('touchstart', function(e){ if (e.touches.length===1){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; ts = true; } }, {passive:true});
+  vp.addEventListener('touchend', function(e){
+    if (!ts) return; ts = false;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)*1.4){ if (dx < 0) next(); else prev(); }
+  }, {passive:true});
+
+  /* ---- click on right/left edge of stage to advance (non-UI) ---- */
+  stage.addEventListener('click', function(e){
+    if (e.target.closest('a,button')) return;
+    var rect = stage.getBoundingClientRect();
+    if ((e.clientX - rect.left) / rect.width > 0.86) next();
+  });
+
+  /* ---- init ---- */
+  go(0);
+  window.__deck = {
+    total: total,
+    get index(){ return cur; },
+    go: go, next: next, prev: prev,
+    toggleOverview: toggleOverview, closeOverview: closeOverview,
+    toggleNotes: toggleNotes,
+    isOverviewOpen: function(){ return overview.classList.contains('open'); }
+  };
+})();
+</script>
+</body>
+</html>
