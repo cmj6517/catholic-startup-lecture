@@ -42,6 +42,7 @@
 ## 배포
 
 - GitHub: <https://github.com/cmj6517/catholic-startup-lecture> (`main`)
-- Vercel: 정적 사이트로 자동 배포 (`index.html` → `/`)
+- GitHub Pages (라이브): <https://cmj6517.github.io/catholic-startup-lecture/>
+- Vercel: `vercel.json` 준비 완료. 브라우저 세션의 Vercel 인증 승인이 응답하지 않아 계정 자동 배포는 보류됨 — Vercel에서 이 저장소를 Import하면 그대로 배포됩니다(정적 사이트, 프레임워크 없음, Output `.`).
 
 > 수치가 들어간 계산(유닛 이코노믹스의 카페 정기구독, 가설 카드의 성공 기준 등)과 페르소나는 모두 **예시(가정)**임을 슬라이드에 명시했습니다.
